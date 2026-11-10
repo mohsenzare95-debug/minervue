@@ -1043,5 +1043,372 @@ Inner nuclear layer (INL)
 
 `,
 },
-  
+
+/*\*/// Question 62 ///\*/*
+{
+  id: "retina_62",
+  topic: "Anatomy",
+  q: `Describe the apical and basal orientation of RPE cells.`,
+  a: `
+
+**Apical surface** faces the retina
+
+---
+
+**Basal surface** faces Bruch's membrane
+
+`,
+},
+
+/*\*/// Question 63 ///\*/*
+{
+  id: "retina_63",
+  topic: "Anatomy",
+  q: `What constitutes the outer blood–retinal barrier?`,
+  a: `
+
+Tight junctional complexes formed by **zonulae occludentes** between the **lateral surfaces** of adjacent RPE cells near their **apical ends**.
+`,
+},
+
+/*\*/// Question 64 ///\*/*
+{
+  id: "retina_64",
+  topic: "Anatomy",
+  q: `Which protein is primarily affected in Best vitelliform macular dystrophy?`,
+  a: `
+
+**Bestrophin**, an ion channel located in the **basolateral** membrane of RPE cells.
+
+`,
+},
+
+/*\*/// Question 65 ///\*/*
+{
+  id: "retina_65",
+  topic: "Anatomy",
+  q: `Name four disorders that cause choriocapillaris atrophy secondary to primary RPE damage.`,
+  a: `
+
+- Bietti crystalline dystrophy
+- Choroideremia
+- Gyrate atrophy
+- Thioridazine toxicity
+
+`,
+},
+
+/*\*/// Question 66 ///\*/*
+{
+  id: "retina_66",
+  topic: "Anatomy",
+  q: `Name three disorders that primarily impair choriocapillaris perfusion.`,
+  a: `
+
+- APMPPE
+- Pseudoxanthoma elasticum
+- MIDD
+`,
+},
+
+/*\*/// Question 67 ///\*/*
+{
+  id: "retina_67",
+  topic: "Anatomy",
+  q: `At what time of day does maximal photoreceptor disk shedding occur?`,
+  a: `
+
+- Rods: at dawn
+- Cones: at dusk
+
+`,
+},
+
+/*\*/// Question 68 ///\*/*
+{
+  id: "retina_68",
+  topic: "Anatomy",
+  q: `Name the layers of Bruch's membrane from inner to outer.`,
+  a: `
+
+- RPE basement membrane
+- Inner collagenous layer
+- Central elastic layer
+- Outer collagenous layer
+- Choriocapillaris basement membrane
+
+`,
+},
+
+/*\*/// Question 69 ///\*/*
+{
+  id: "retina_69",
+  topic: "Anatomy",
+  q: `Name the choroidal layers from inner to outer.`,
+  a: `
+
+- Choriocapillaris
+- Sattler's layer
+- Haller's layer
+
+`,
+},
+
+/*\*/// Question 70 ///\*/*
+{
+  id: "retina_70",
+  topic: "Anatomy",
+  q: `Where is the choroid thickest and thinnest?`,
+  a: `
+
+- **Thickest**: Posterior pole
+- **Thinnest**: Peripheral choroid
+
+[SIREN]*In the periphery, choriocapillaris becomes **irregular** and **radially arranged***.
+
+`,
+},
+
+/*\*/// Question 71 ///\*/*
+{
+  id: "retina_71",
+  topic: "Anatomy",
+  q: `What are the main components of the sclera?`,
+  a: `
+
+- Collagen Type 1
+
+- Sparse fibroblasts
+
+- Proteoglycan-rich matrix
+
+`,
+},
+
+/*\*\\\*/// Question 72 ///\\\*/\**
+{
+  id: "retina_72",
+  topic: "Anatomy",
+  q: `Where are the thinnest and thickest parts of the sclera, respectively?`,
+  a: `
+
+- **Thinnest**: Posterior to the EOM insertions
+
+- **Thickest**: Around the optic nerve head
+
+`,
+},
+
+/*\*\\\*/// Question 73 ///\\\*/\**
+{
+  id: "retina_73",
+  topic: "Paraclinic",
+  q: `What are two advantages and two disadvantages of direct ophthalmoscopy?`,
+  a: `
+
+**Advantages:**
+- Direct image
+- High magnification (×15)
+
+**Disadvantages:**
+- Lack of stereopsis
+- Limited field of view (5–8°)
+
+`,
+},
+
+/*\*\\\*/// Question 74 ///\\\*/\**
+{
+  id: "retina_74",
+  topic: "Paraclinic",
+  q: `How is the magnification of indirect ophthalmoscopy calculated?`,
+  a: `
+
+-60 / Dioptric power of the examination lens
+
+*The negative sign indicates an inverted image.*
+
+`,
+},
+
+/*\*\\\*/// Question 75 ///\\\*/\**
+{
+  id: "retina_75",
+  topic: "Paraclinic",
+  q: `How does increasing the power of the condensing lens affect the image in indirect ophthalmoscopy?`,
+  a: `
+
+- Larger field of view
+- Lower magnification
+
+`,
+},
+
+/*\*\\\*/// Question 76 ///\\\*/\**
+{
+  id: "retina_76",
+  topic: "Paraclinic",
+  q: `Which retinal areas can be visualized using a 3-mirror Goldman lens?`,
+  a: `
+
+- **Central lens**: 20° of the posterior pole
+- **Two mirror lenses**: Midperiphery and far periphery
+
+`,
+},
+
+/*\*\\\*/// Question 77 ///\\\*/\**
+{
+  id: "retina_77",
+  topic: "Paraclinic",
+  q: `What are the general features of slit-lamp biomicroscopy using contact lenses, and how do 3-mirror and wide-field lenses differ?`,
+  a: `
+
+**General features:**
+- Neutralization of astigmatism
+- No significant magnification
+- High resolution
+
+| Feature | 3-Mirror Goldman | Wide-Field |
+|---|---|---|
+| Field of view | Limited | 160° without rotation |
+| Image orientation | Non-inverted | Inverted |
+| Small capsulotomy | Not suitable | Suitable |
+
+`,
+},
+
+/*\*\\\*/// Question 78 ///\\\*/\**
+{
+  id: "retina_78",
+  topic: "Paraclinic",
+  q: `What are the most important advantages and disadvantages of color fundus photography?`,
+  a: `
+
+**Advantage:**
+- Highest color fidelity
+- Lowest noise
+- Highest resolution 
+
+among all fundus imaging systems
+
+---
+
+**Disadvantage:**
+- Imaging speed is limited to one image per second
+
+`,
+},
+
+/*\*\\\*/// Question 79 ///\\\*/\**
+{
+  id: "retina_79",
+  topic: "Paraclinic",
+  q: `What are the types of systems used in scanning laser ophthalmoscopy (SLO)?`,
+  a: `
+
+- Confocal
+- Ellipsoid mirror
+
+`,
+},
+
+/*\*\\\*/// Question 80 ///\\\*/\**
+{
+  id: "retina_80",
+  topic: "Paraclinic",
+  q: `What system does SLO use to generate retinal images?`,
+  a: `
+
+**Maxwellian view system**
+
+- An image of the light source is formed at the pupil plane, allowing imaging through a narrow pupil.
+- Light scans the retina in a raster pattern and, after returning, reaches a photodiode.
+
+`,
+},
+
+/*\*\\\*/// Question 81 ///\\\*/\**
+{
+  id: "retina_81",
+  topic: "Paraclinic",
+  q: `What is the major advantage of confocal SLO?`,
+  a: `
+
+Elimination of crystalline lens scattering
+
+→ Enables FAF imaging at shorter wavelengths
+
+`,
+},
+
+/*\*\\\*/// Question 82 ///\\\*/\**
+{
+  id: "retina_82",
+  topic: "Paraclinic",
+  q: `Which lasers are used by confocal SLO for fundus photography?`,
+  a: `
+
+- Blue
+- Green
+- Infrared
+
+*Final image is a reconstruction and has unnatural colors compared with fundus camera images.*
+
+`,
+},
+
+/*\*\\\*/// Question 83 ///\\\*/\**
+{
+  id: "retina_83",
+  topic: "Paraclinic",
+  q: `What are three applications of infrared SLO imaging?`,
+  a: `
+
+- Visualization of pseudodrusen (better than fundus photography)
+- Visualization of choroidal nevus → Bright appearance
+- Eye movement tracking
+
+`,
+},
+
+/*\*\\\*/// Question 84 ///\\\*/\**
+{
+  id: "retina_84",
+  topic: "Paraclinic",
+  q: `What causes foveal hypoautofluorescence?`,
+  a: `
+
+Absorption of blue-green wavelengths by macular pigments
+
+`,
+},
+
+/*\*\\\*/// Question 85 ///\\\*/\**
+{
+  id: "retina_85",
+  topic: "Paraclinic",
+  q: `What is the major advantage of ellipsoid mirror SLO?`,
+  a: `
+
+Ability to perform ultra-widefield imaging (200°), allowing visualization of the entire retina with gaze steering
+
+`,
+},
+
+/*\*\\\*/// Question 86 ///\\\*/\**
+{
+  id: "retina_86",
+  topic: "Paraclinic",
+  q: `What is the coherence of the light beam in OCT?`,
+  a: `
+
+**Low**
+
+[BRAIN]*The composition of wavelengths in the light changes rapidly over time.
+→ This allows the location of light reflected from the retina to be determined with an accuracy of 5–7 µm.*
+
+`,
+},
+   
 ];
