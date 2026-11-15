@@ -1410,5 +1410,243 @@ Ability to perform ultra-widefield imaging (200°), allowing visualization of th
 
 `,
 },
-   
+
+/*\*\\\*/// Question 87 ///\\\*/\**
+{
+  id: "retina_87",
+  topic: "Paraclinic",
+  q: `What are the two main types of OCT? Describe their differences and give examples of each.`,
+  a: `
+
+| Feature | TD-OCT (Time-Domain) | FD-OCT (Fourier-Domain) |
+|---|---|---|
+| Types | — | Swept-Source (SS-OCT), Spectral-Domain (SD-OCT) |
+| Reference mirror | Moving | Fixed |
+| Scanning method | Point-by-point scanning, followed by A-scan reconstruction | A-scan acquisition |
+| Resolution | Lower | Higher |
+
+`,
+},
+
+/*\*\\\*/// Question 88 ///\\\*/\**
+{
+  id: "retina_88",
+  topic: "Paraclinic",
+  q: `What are the advantages and disadvantages of SS-OCT compared with SD-OCT?`,
+  a: `
+
+**Advantages:**
+- Higher imaging speed
+- Wider scanning range
+- Simultaneous imaging from the vitreous to the choroid
+- Better penetration through opacities
+
+---
+
+**Disadvantages:**
+- Higher cost
+- Lower axial resolution
+
+`,
+},
+
+/*\*\\\*/// Question 89 ///\\\*/\**
+{
+  id: "retina_89",
+  topic: "Paraclinic",
+  q: `What is a C-scan in OCT, and what is its limitation?`,
+  a: `
+
+**C-scan:**
+- A horizontal scan similar to a B-scan but perpendicular to it.
+
+---
+
+**Limitation:**
+- Does not follow the anatomical curvature of the ocular layers.
+
+`,
+},
+
+/*\*\\\*/// Question 90 ///\\\*/\**
+{
+  id: "retina_90",
+  topic: "Paraclinic",
+  q: `What is an en face slab/scan in OCT, and what are its applications?`,
+  a: `
+
+**Definition:**
+- A horizontal scan with a defined thickness within the retina, selected using layer segmentation.
+
+---
+
+**Applications:**
+- Measuring layer thickness
+- Creating thickness maps
+
+`,
+},
+
+/*\*\\\*/// Question 91 ///\\\*/\**
+{
+  id: "retina_91",
+  topic: "Paraclinic",
+  q: `Which capillary plexuses are visualized by FAG and OCTA?`,
+  a: `
+
+**FAG:** SCP only
+
+---
+
+**OCTA:** SCP + DCP + RPC *(Radial Peripapillary Capillary)*
+
+`,
+},
+
+/*\*\\\*/// Question 92 ///\\\*/\**
+{
+  id: "retina_92",
+  topic: "Paraclinic",
+  q: `What are three important OCTA artifacts? Briefly explain each.`,
+  a: `
+
+- **Motion artifact**
+
+- **Projection artifact:** Reappearance of superficial vessels in deeper slabs.
+
+- **Signal void:** Inability to distinguish black nonperfusion areas from regions with very slow blood flow.
+
+`,
+},
+
+/*\*\\\*/// Question 93 ///\\\*/\**
+{
+  id: "retina_93",
+  topic: "Paraclinic",
+  q: `Which fluorophores are responsible for FAF, and which organelles are responsible for near-infrared FAF?`,
+  a: `
+
+**FAF:**
+- Melanin
+- Lipofuscin bisretinoids
+
+---
+
+**Near-infrared FAF:**
+- Melanolipofuscin
+- Melanolysosomes
+
+`,
+},
+
+/*\*\\\*/// Question 94 ///\\\*/\**
+{
+  id: "retina_94",
+  topic: "Paraclinic",
+  q: `Describe the excitation and emission wavelengths in fundus photography, near-infrared FAF, FAG, and ICGA.`,
+  a: `
+
+| Imaging modality | Excitation / Incident light (nm) | Emission / Detected light (nm) |
+|---|---|---|
+| **Fundus camera** | Green | Orange |
+| **Near-infrared FAF** | 787 (IR) | 800 (IR) |
+| **FAG** | 465–490 (Blue-Green) | 520–530 (Yellow) |
+| **ICGA** | 790–805 (IR) | 825–835 (IR) |
+
+`,
+},
+
+/*\*\\\*/// Question 95 ///\\\*/\**
+{
+  id: "retina_95",
+  topic: "Paraclinic",
+  q: `What are the characteristics of blue and green excitation light in SLO-FAF imaging?`,
+  a: `
+
+| Blue Light | Green Light |
+|---|---|
+| Greater absorption by macular pigments | Less absorption by macular pigments |
+| Higher sensitivity to lipofuscin fluorophores | Lower sensitivity to lipofuscin fluorophores |
+| Greater crystalline lens autofluorescence | Lower crystalline lens autofluorescence |
+| Used in confocal SLO | Used in ellipsoid-mirror SLO |
+
+`,
+},
+
+/*\*\\\*/// Question 96 ///\\\*/\**
+{
+  id: "retina_96",
+  topic: "Paraclinic",
+  q: `Which type of FAF is more suitable for visualizing subretinal autofluorescence in CSCR?`,
+  a: `
+
+Fundus photo FAF *(not SLO-FAF)*[WARNING]
+
+`,
+},
+
+/*\*\\\*/// Question 97 ///\\\*/\**
+{
+  id: "retina_97",
+  topic: "Paraclinic",
+  q: `What causes crystalline lens autofluorescence?`,
+  a: `
+
+- Tryptophan
+- Non-enzymatic glycosylation of proteins
+
+`,
+},
+
+/*\*\\\*/// Question 99 ///\\\*/\**
+{
+  id: "retina_99",
+  topic: "Paraclinic",
+  q: `What is the principle of time-resolved fluorescence?`,
+  a: `
+
+- Measures differences in fluorescence emission times at the same wavelength
+- Phasor analysis: molecular fingerprint
+- Assessment of cellular redox status
+
+`,
+},
+
+/*\*\\\*/// Question 100 ///\\\*/\**
+{
+  id: "retina_100",
+  topic: "Paraclinic",
+  q: `What is the principle of hyperspectral autofluorescence?`,
+  a: `
+
+Analysis of both **fluorescence intensity** + **emission wavelength** to differentiate the underlying fluorophores
+
+`,
+},
+
+/*\*\\\*/// Question 101 ///\\\*/\**
+{
+  id: "retina_101",
+  topic: "Paraclinic",
+  q: `What are the advantages and limitations of adaptive optics?`,
+  a: `
+
+**Advantages** 
+
+Direct visualization of:
+- Photoreceptors
+- RPE
+
+---
+
+**Limitations**
+
+Not feasible with:
+- media opacity
+- IOL
+
+[BRAIN] *Contrary to the textbook's claim, adaptive optics are possible in pseudophakic patients.*
+
+`,
+},
 ];
