@@ -1754,19 +1754,18 @@ Failure of **complete choroidal filling** by the **arteriovenous phase** (when l
 `,
 },
 
-/*\*\\\*/// Question 108 ///\\\*/\**
 {
   id: "retina_108",
   topic: "Paraclinic",
   q: `What are the patterns of hyperfluorescence, their etiologies, and characteristic features?`,
   a: `
 
-| Pattern | Etiology | Definition / Characteristics |
+| Pattern | Etiology | Characteristics |
 |---|---|---|
-| Leakage | Neovascularization, vasculitis, ischemia and subsequent blood-ocular barrier damage | Progressive increase in fluorescence intensity and size over time |
-| Staining | Scar tissue, drusen, vessel walls, optic nerve tissue, and sclera | Fluorescein penetration and retention within solid tissue; increased fluorescence intensity without enlargement; irregular shape |
-| Pooling | Accumulation of fluorescein within a fluid-filled space in the retina or choroid (e.g., PED, CSCR) | Possible increase in fluorescence intensity without enlargement; regular shape with well-defined borders (round or oval) |
-| Transmission / Window Defect | Geographic atrophy (GA) | Early hyperfluorescence, reaching maximum intensity with peak choroidal filling; decreased fluorescence intensity over time without change in size |
+| Leakage | Neovascularization, vasculitis, ischemia and blood-ocular barrier damage | Progressive increase in intensity and size |
+| Staining | Scar, drusen, vessel walls, optic nerve, sclera | Increased intensity without enlargement; irregular shape |
+| Pooling | Fluid-filled spaces (PED, CSCR) | Possible increase in intensity without enlargement; regular, well-defined round or oval shape |
+| Transmission / Window Defect | Geographic atrophy (GA) | Early hyperfluorescence; peaks with choroidal filling; subsequent decrease in intensity without size change |
 
 `,
 },
