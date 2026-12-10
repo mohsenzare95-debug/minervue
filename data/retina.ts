@@ -1649,4 +1649,262 @@ Not feasible with:
 
 `,
 },
+
+/*\*\\\*/// Question 102 ///\\\*/\**
+{
+  id: "retina_102",
+  topic: "Paraclinic",
+  q: `Describe the phases of FAG, their timing, and the visible landmarks in each phase.`,
+  a: `
+
+| Phase | Timing | Visible landmarks |
+|---|---|---|
+| Choroidal flush (pre-arterial) | 8–12 seconds after injection | Choroid |
+| Arterial phase | 11–18 seconds after injection | Retinal arterioles |
+| Arteriovenous phase (Peak phase) | 1–3 seconds after arterial phase | Complete filling of arteries + capillaries; laminar flow in large veins |
+| Venous phase | 5–10 seconds after AV phase | Complete filling of veins |
+| Recirculation / mid phase | 2–4 minutes after injection | - |
+| Late phase | 4–5 minutes after injection | Gradual clearance of fluorescein from retinal and choroidal vessels |
+
+`,
+},
+
+/*\*\\\*/// Question 102 ///\\\*/\**
+{
+  id: "retina_102",
+  topic: "Paraclinic",
+  q: `What are the excitation and emission wavelengths of fluorescein angiography?`,
+  a: `
+
+- **Excitation:** 465–490 nm *(blue-green)*
+- **Emission:** 520–530 nm *(yellow)*
+
+`,
+},
+
+/*\*\\\*/// Question 103 ///\\\*/\**
+{
+  id: "retina_103",
+  topic: "Paraclinic",
+  q: `What percentages of fluorescein and indocyanine green are protein-bound in the blood, respectively?`,
+  a: `
+
+- **Fluorescein:** 80%
+- **Indocyanine green (ICG):** 98%
+
+---
+
+[BRAIN] FAG has limitations in choroidal pathologies, due to fluorescein leakage from the choriocapillaris and staining of Bruch's membrane and choroidal stroma.
+
+`,
+},
+
+/*\*\\\*/// Question 104 ///\\\*/\**
+{
+  id: "retina_104",
+  topic: "Paraclinic",
+  q: `What are the most important causes of leakage in FAG?`,
+  a: `
+
+- Neovascularization
+- Vasculitis
+- Ischemia and subsequent damage to the blood-ocular barrier
+
+`,
+},
+
+/*\*\\\*/// Question 105 ///\\\*/\**
+{
+  id: "retina_105",
+  topic: "Paraclinic",
+  q: `How is delayed choroidal filling defined?`,
+  a: `
+
+Failure of **complete choroidal filling** by the **arteriovenous phase** (when laminar flow becomes visible).
+
+`,
+},
+
+/*\*\\\*/// Question 106 ///\\\*/\**
+{
+  id: "retina_106",
+  topic: "Paraclinic",
+  q: `Why does the fovea appear dark on FAG?`,
+  a: `
+
+- Presence of the FAZ
+- Macular pigments
+- Elevated RPE cells with higher melanin content
+
+`,
+},
+
+/*\*\\\*/// Question 107 ///\\\*/\**
+{
+  id: "retina_107",
+  topic: "Paraclinic",
+  q: `What are the patterns of hypofluorescence, their etiologies, and definitions?`,
+  a: `
+
+| Pattern | Etiology | Definition |
+|---|---|---|
+| Vascular Filling Defect | Arterial, venous, and capillary occlusions | Delayed or absent vascular filling |
+| Blocked Fluorescence | Fibrosis, pigment, or blood | reduced or absent visualization of underlying structures |
+
+`,
+},
+
+/*\*\\\*/// Question 108 ///\\\*/\**
+{
+  id: "retina_108",
+  topic: "Paraclinic",
+  q: `What are the patterns of hyperfluorescence, their etiologies, and characteristic features?`,
+  a: `
+
+| Pattern | Etiology | Definition / Characteristics |
+|---|---|---|
+| Leakage | Neovascularization, vasculitis, ischemia and subsequent blood-ocular barrier damage | Progressive increase in fluorescence intensity and size over time |
+| Staining | Scar tissue, drusen, vessel walls, optic nerve tissue, and sclera | Fluorescein penetration and retention within solid tissue; increased fluorescence intensity without enlargement; irregular shape |
+| Pooling | Accumulation of fluorescein within a fluid-filled space in the retina or choroid (e.g., PED, CSCR) | Possible increase in fluorescence intensity without enlargement; regular shape with well-defined borders (round or oval) |
+| Transmission / Window Defect | Geographic atrophy (GA) | Early hyperfluorescence, reaching maximum intensity with peak choroidal filling; decreased fluorescence intensity over time without change in size |
+
+`,
+},
+
+/*\*\\\*/// Question 109 ///\\\*/\**
+{
+  id: "retina_109",
+  topic: "Paraclinic",
+  q: `What are the important complications of fluorescein angiography (FAG)?`,
+  a: `
+
+- Yellow discoloration of the skin and conjunctiva *(temporary, for 6–12 hours in all patients)*
+- Nausea and vomiting
+- Urticaria
+- Hypotension
+- Shock
+- Laryngospasm
+- Death (rare, 1:222,000)
+---
+
+[WARNING]a resuscitation cart should be available at the patient's bedside during FAG.
+
+`,
+},
+
+/*\*\\\*/// Question 110 ///\\\*/\**
+{
+  id: "retina_110",
+  topic: "Paraclinic",
+  q: `How is urticaria following FAG managed?`,
+  a: `
+
+- **Previous history of urticaria following FAG:** Prophylactic Antihistamines ± Corticosteroids
+
+---
+
+- **If urticaria occurs:** Treatment with Diphenhydramine
+
+`,
+},
+
+/*\*\\\*/// Question 111 ///\\\*/\**
+{
+  id: "retina_111",
+  topic: "Paraclinic",
+  q: `What are the most important considerations regarding FAG during pregnancy and breastfeeding?`,
+  a: `
+
+1.The teratogenicity of fluorescein has **not been established**.
+
+2.FAG should preferably be avoided during the **first trimester**.
+
+3.Fluorescein is excreted into breast milk.
+
+`,
+},
+
+/*\*\\\*/// Question 112 ///\\\*/\**
+{
+  id: "retina_112",
+  topic: "Paraclinic",
+  q: `What are the excitation and emission wavelengths of ICGA?`,
+  a: `
+
+- **Excitation:** 790–805 nm (IR)
+- **Emission:** 825–835 nm (IR)
+
+`,
+},
+
+/*\*\\\*/// Question 113 ///\\\*/\**
+{
+  id: "retina_113",
+  topic: "Paraclinic",
+  q: `What are the main clinical applications of ICGA?`,
+  a: `
+
+- PCV
+- Detection of subclinical CNV in patients with drusen
+- Investigation of the pathophysiology of type 3 CNV (RAP)
+- Birdshot chorioretinopathy
+- Multifocal choroiditis
+- Panuveitis
+- CSCR
+
+---
+
+[SIREN]FAF and EDI-OCT have largely replaced ICGA for imaging in uveitis and CSCR.
+
+`,
+},
+
+/*\*\\\*/// Question 114 ///\\\*/\**
+{
+  id: "retina_114",
+  topic: "Paraclinic",
+  q: `What are the considerations for performing ICGA in patients with iodine and shellfish allergies?`,
+  a: `
+
+- **Iodine allergy:** Relative contraindication *(due to the sodium iodide content of the ICG solution.)*
+- **Shellfish allergy:** Not a contraindication to ICGA.
+
+`,
+},
+
+/*\*\\\*/// Question 115 ///\\\*/\**
+{
+  id: "retina_115",
+  topic: "Paraclinic",
+  q: `What are the clinical applications of B-scan ultrasonography?`,
+  a: `
+
+- Measurement of tumor thickness
+- Detection of IOFB
+- Evaluation of retinal or choroidal detachment
+- Detection of retinal tears
+- Vitreous assessment *(especially with dynamic scanning)*
+- Differentiation between retinoschisis and RD *(with dynamic scanning)*
+- Examination in the presence of opaque media
+
+`,
+},
+
+/*\*\\\*/// Question 116 ///\\\*/\**
+{
+  id: "retina_116",
+  topic: "Paraclinic",
+  q: `What are the main applications of UBM in a retina clinic?`,
+  a: `
+
+- Tumors
+- Iris cysts
+- IOFB
+- Anterior suprachoroidal effusion
+- Cyclodialysis cleft
+- Assessment of IOL position
+- Examination in the presence of hyphema
+
+`,
+},
 ];
