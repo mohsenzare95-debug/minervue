@@ -1,3 +1,4 @@
+
 :root {
   --bg: #f7f7f8;
   --card: #ffffff;
@@ -58,16 +59,32 @@ button {
 
 .app {
   min-height: 100vh;
-
   width: 100%;
   max-width: var(--container-width);
   margin: 0 auto;
-
   padding: var(--container-padding);
   padding-bottom: 110px;
 
   display: flex;
   flex-direction: column;
+}
+
+/* =========================
+   RESPONSIVE MARKDOWN TABLES
+   ========================= */
+
+.app table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.app th,
+.app td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
 /* =========================
