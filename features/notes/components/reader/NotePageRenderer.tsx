@@ -1,3 +1,4 @@
+//notes\components\reader\NotePageRenderer.tsx
 import type { NotePage } from "@/shared/types/note";
 
 import NotePageComponent from "./NotePage";

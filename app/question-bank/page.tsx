@@ -1,3 +1,4 @@
+//question-bank\page.tsx
 import type { CSSProperties } from "react";
 import QuestionBankList from "@/features/question-bank/components/QuestionBankList";
 

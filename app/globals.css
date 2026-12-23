@@ -7,14 +7,12 @@
   --border: #e5e5e5;
   --accent: #4f46e5;
 
-  /* layout system (single source of truth) */
+  /* layout system */
   --container-width: 480px;
   --container-padding: 16px;
 }
 
-/* =========================
-   RESET / BASE
-   ========================= */
+/* RESET / BASE */
 
 *,
 *::before,
@@ -40,22 +38,18 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* links */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* buttons */
 button {
   font-family: inherit;
   cursor: pointer;
   border: none;
 }
 
-/* =========================
-   APP LAYOUT (ONLY PLACE)
-   ========================= */
+/* APP LAYOUT */
 
 .app {
   min-height: 100vh;
@@ -69,9 +63,7 @@ button {
   flex-direction: column;
 }
 
-/* =========================
-   RESPONSIVE MARKDOWN TABLES
-   ========================= */
+/* RESPONSIVE MARKDOWN TABLES */
 
 .app table {
   width: 100%;
@@ -87,18 +79,14 @@ button {
   word-break: normal;
 }
 
-/* =========================
-   OPTIONAL UTILITIES
-   ========================= */
+/* OPTIONAL UTILITIES */
 
 img {
   max-width: 100%;
   display: block;
 }
 
-/* =========================
-   Splash Screen
-   ========================= */
+/* SPLASH SCREEN */
 
 @keyframes blink {
   0% {
@@ -112,4 +100,415 @@ img {
   100% {
     opacity: 1;
   }
+}
+
+
+/* =========================
+   DESKTOP HEADER
+========================= */
+
+.desktop-header {
+  display: none;
+}
+
+/* =========================
+   NOTES LAYOUT - MOBILE DEFAULT
+========================= */
+
+.notes-desktop-layout {
+  display: contents;
+}
+
+.notes-toc {
+  display: none;
+}
+
+/* =========================
+   DESKTOP
+========================= */
+
+@media (min-width: 768px) {
+
+  /* Header */
+
+  .desktop-header {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 76px;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-bottom: 1px solid #eaeaea;
+  }
+
+  .desktop-header-inner {
+    max-width: 1200px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .desktop-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #12444b;
+  }
+
+  .desktop-logo-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #12444b;
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .desktop-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #666;
+    font-size: 14px;
+    transition: 0.2s ease;
+  }
+
+  .desktop-nav-link:hover,
+  .desktop-nav-link.active {
+    background: #eef4f3;
+    color: #12444b;
+  }
+
+  /* Hide mobile navbar */
+
+  .mobile-bottom-navbar {
+    display: none !important;
+  }
+
+  /* Main application */
+
+  .app {
+    padding-top: 100px;
+    padding-bottom: 32px;
+    max-width: 1200px;
+  }
+
+  /* Notes reader */
+
+  .notes-reader-page {
+    display: block !important;
+    justify-content: initial !important;
+  }
+
+  .notes-desktop-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 900px);
+    gap: 32px;
+    align-items: start;
+    width: 100%;
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .notes-toc {
+    display: block;
+    position: sticky;
+    top: 100px;
+    width: 100%;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+    padding: 20px 16px;
+    background: #fff;
+    border: 1px solid #e5eaea;
+    border-radius: 12px;
+  }
+
+  .notes-toc-heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: #8a9696;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+  }
+
+  .notes-toc-chapter-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 8px;
+    border: none;
+    background: transparent;
+    color: #12444b;
+    text-align: left;
+    font-size: 17px;
+    font-weight: 750;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .notes-toc-chevron {
+    flex-shrink: 0;
+    font-size: 15px;
+    color: #7b8989;
+    transition: transform 0.2s ease;
+  }
+
+  .notes-toc-chevron.open {
+    transform: rotate(180deg);
+  }
+
+  .notes-toc-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 8px;
+    padding-left: 10px;
+    border-left: 2px solid #e5eeee;
+    margin-left: 9px;
+  }
+
+  .notes-toc-section {
+    display: block;
+    width: 100%;
+    padding: 9px 12px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #626e70;
+    font-size: 13px;
+    font-weight: 450;
+    line-height: 1.5;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .notes-toc-section:hover {
+    background: #f2f6f5;
+    color: #12444b;
+  }
+
+  .notes-toc-section.active {
+    background: #eaf2f1;
+    color: #12444b;
+    font-weight: 700;
+  }
+
+  .notes-desktop-layout > div[style] {
+    width: 100%;
+    max-width: 900px;
+    min-width: 0;
+  }
+
+  
+
+/* =========================
+   DESKTOP HOMEPAGE
+========================= */
+
+@media screen and (min-width: 768px) {
+
+  .desktop-home {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  /* HERO PLACEHOLDER */
+
+  .home-hero-placeholder {
+    width: 100%;
+    min-height: 220px;
+  }
+
+  /* SECTIONS */
+
+  .home-section {
+    width: 100%;
+  }
+
+  .home-section-title {
+    margin: 0 0 24px;
+    font-size: 25px;
+    font-weight: 650;
+    color: #12444b;
+    letter-spacing: -0.5px;
+  }
+
+  /* DECKS: FOUR COLUMNS */
+
+  .homepage-deck-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+
+  /* NOTES: FIRST CARD FULL WIDTH */
+
+  .home-notes-section > div {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+  }
+
+  .home-notes-section > div > a:first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* MCQS: FOUR COLUMNS */
+
+  .home-mcqs-section > div {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+  }
+
+}
+
+/* MEDIUM DESKTOP SCREENS */
+
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+
+  .homepage-deck-list,
+  .home-mcqs-section > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+}
+
+
+/* =========================
+   HOME HERO
+========================= */
+
+.home-hero {
+  width: 100%;
+  background: #12444b;
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 48px 52px;
+  margin-bottom: 48px;
+}
+
+.home-hero-content {
+  max-width: 900px;
+}
+
+.home-hero-eyebrow {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #a9d0ca;
+  margin-bottom: 20px;
+}
+
+.home-hero h1 {
+  font-size: 36px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+  line-height: 1.2;
+}
+
+.home-hero h1 span {
+  color: #a9d0ca;
+}
+
+.home-hero-description {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #d0e2df;
+  max-width: 680px;
+  margin: 0 0 36px;
+}
+
+.home-hero-features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+.home-hero-feature {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.home-hero-feature-number {
+  font-size: 12px;
+  font-weight: 700;
+  color: #a9d0ca;
+  padding-top: 3px;
+  flex-shrink: 0;
+}
+
+.home-hero-feature h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 9px;
+  color: #ffffff;
+}
+
+.home-hero-feature p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #c0d5d1;
+  margin: 0;
+}
+
+.home-hero-footer {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  margin-top: 36px;
+  padding-top: 22px;
+  font-size: 12px;
+  color: #c0d5d1;
+}
+
+.home-hero-free {
+  color: #b9e1c8;
+  font-weight: 600;
+}
+
+.home-hero-signup::before {
+  content: "•";
+  margin-right: 9px;
+  color: #a9d0ca;
+}
+
+
+
 }

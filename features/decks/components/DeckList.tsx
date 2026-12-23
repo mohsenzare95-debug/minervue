@@ -62,7 +62,7 @@ export default function DeckList({
   console.log("👤 DeckList user", user);
 
   return (
-    <div style={styles.list}>
+    <div className="homepage-deck-list" style={styles.list}>
       {decks.map((deck) => {
         const { percent } = getDeckProgress(deck);
 

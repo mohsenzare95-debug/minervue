@@ -1,3 +1,4 @@
+//C:\Users\DOR CO\flashcards-app\app\sitemap.ts
 import { decks } from "@/data/decks";
 import { notes } from "@/data/notes";
 
@@ -7,12 +8,13 @@ export default function sitemap() {
     lastModified: new Date(),
   }));
 
-  const noteUrls = Object.entries(notes).flatMap(
-    ([slug, note]) =>
-      note.sections.map((section) => ({
-        url: `https://visosage.com/notes/${slug}/${section.slug}`,
+  const noteUrls = Object.entries(notes).flatMap(([slug, volume]) =>
+    volume.chapters.flatMap((chapter) =>
+      chapter.sections.map((section) => ({
+        url: `https://visosage.com/notes/${slug}/${chapter.key}/${section.slug}`,
         lastModified: new Date(),
       }))
+    )
   );
 
   return [

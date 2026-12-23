@@ -1,3 +1,4 @@
+//question-bank\[slug]\page.tsx
 import { notFound } from "next/navigation";
 import { getQuestionBank } from "@/data/question-bank/index";
 import QuestionBankPage from "@/features/question-bank/components/QuestionBankPage";

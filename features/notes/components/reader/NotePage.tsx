@@ -1,3 +1,4 @@
+//notes\components\reader\NotePage.tsx
 import React from "react";
 import type { NotePage } from "@/shared/types/note";
 import type { CSSProperties } from "react";

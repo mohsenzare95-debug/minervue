@@ -4,8 +4,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 
-import type { Note } from "@/shared/types/note";
-
+import type { Note, NoteVolume } from "@/shared/types/note";
 import NoteHeader from "./NoteHeader";
 import NotePageRenderer from "./NotePageRenderer";
 import { useAuthSession } from "@/features/auth/hooks/useAuthSession";
@@ -13,11 +12,15 @@ import { SignInForm } from "@/features/auth/components/SignInForm";
 import { SignUpForm } from "@/features/auth/components/SignUpForm";
 export default function NoteViewer({
   note,
-  noteSlug,
+  chapters,
+  volumeSlug,
+  chapterSlug,
   currentSectionSlug,
 }: {
   note: Note;
-  noteSlug: string;
+  chapters: Note[];
+  volumeSlug: string;
+  chapterSlug: string;
   currentSectionSlug: string;
 }) {
   const router = useRouter();
@@ -25,6 +28,11 @@ export default function NoteViewer({
 
   const [showLogin, setShowLogin] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
+  const [isChapterOpen, setIsChapterOpen] = useState(true);
+
+const goToSection = (slug: string) => {
+  router.push(`/notes/${volumeSlug}/${chapterSlug}/${slug}`);
+};
 
   const currentSectionIndex = note.sections.findIndex(
     (item) => item.slug === currentSectionSlug
@@ -55,18 +63,24 @@ export default function NoteViewer({
   const isLocked = !loading && !user && lockedPages.length > 0;
 
   const goNext = () => {
-    if (isLastSection) return;
+  if (isLastSection) return;
 
-    const nextSection = note.sections[currentSectionIndex + 1];
-    router.push(`/notes/${noteSlug}/${nextSection.slug}`);
-  };
+  const nextSection = note.sections[currentSectionIndex + 1];
+
+  router.push(
+    `/notes/${volumeSlug}/${chapterSlug}/${nextSection.slug}`
+  );
+};
 
   const goPrevious = () => {
-    if (isFirstSection) return;
+  if (isFirstSection) return;
 
-    const previousSection = note.sections[currentSectionIndex - 1];
-    router.push(`/notes/${noteSlug}/${previousSection.slug}`);
-  };
+  const previousSection = note.sections[currentSectionIndex - 1];
+
+  router.push(
+    `/notes/${volumeSlug}/${chapterSlug}/${previousSection.slug}`
+  );
+};
 
   const openLogin = () => {
     setShowSignup(false);
@@ -80,12 +94,95 @@ export default function NoteViewer({
 
   return (
     <main
-      style={styles.page}
+  className="notes-reader-page"
+  style={styles.page}
       onContextMenu={(e) => e.preventDefault()}
       onCopy={(e) => e.preventDefault()}
       onCut={(e) => e.preventDefault()}
     >
-      <div style={styles.readerWrapper}>
+      <div className="notes-desktop-layout">
+
+  
+{/* Desktop Table of Contents */}
+<aside className="notes-toc">
+
+  <div className="notes-toc-heading">
+    Contents
+  </div>
+
+  {chapters.map((chapter) => {
+    const isCurrentChapter = chapter.key === chapterSlug;
+    const isOpen = isCurrentChapter
+      ? isChapterOpen
+      : false;
+
+    return (
+      <div className="notes-toc-chapter" key={chapter.key}>
+
+        <button
+          type="button"
+          className="notes-toc-chapter-button"
+          onClick={() => {
+            if (isCurrentChapter) {
+              setIsChapterOpen((prev) => !prev);
+            } else {
+              router.push(
+                `/notes/${volumeSlug}/${chapter.key}/${chapter.sections[0].slug}`
+              );
+            }
+          }}
+          aria-expanded={isOpen}
+        >
+          <span>
+            {chapter.chapter
+              ? `Chapter ${chapter.chapter} — ${chapter.title}`
+              : chapter.title}
+          </span>
+
+          <span
+            className={`notes-toc-chevron ${isOpen ? "open" : ""}`}
+          >
+            ▾
+          </span>
+        </button>
+
+        {isOpen && (
+          <div className="notes-toc-sections">
+            {chapter.sections.map((item) => {
+              const isActive =
+                isCurrentChapter &&
+                item.slug === currentSectionSlug;
+
+              return (
+                <button
+                  key={item.slug}
+                  type="button"
+                  className={`notes-toc-section ${
+                    isActive ? "active" : ""
+                  }`}
+                  onClick={() =>
+                    router.push(
+                      `/notes/${volumeSlug}/${chapter.key}/${item.slug}`
+                    )
+                  }
+                >
+                  {item.title}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+      </div>
+    );
+  })}
+
+</aside>
+
+
+  {/* Note Reader */}
+  <div style={styles.readerWrapper}>
+
         <div style={styles.backPaper1} />
         <div style={styles.backPaper2} />
 
@@ -198,6 +295,9 @@ export default function NoteViewer({
           </div>
         </div>
       </div>
+      </div>
+
+      
 
       {showLogin && (
         <SignInForm

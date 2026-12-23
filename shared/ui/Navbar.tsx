@@ -1,4 +1,4 @@
-//shared\ui\Navbar.tsx
+
 "use client";
 
 import Link from "next/link";
@@ -17,84 +17,116 @@ export default function Navbar() {
   const pathname = usePathname();
 
   const tabs = [
-  {
-    name: "Stats",
-    href: "/stats",
-    icon: BarChart3,
-  },
+    {
+      name: "Stats",
+      href: "/stats",
+      icon: BarChart3,
+    },
+    {
+      name: "Decks",
+      href: "/",
+      icon: Copy,
+    },
+    {
+      name: "Notes",
+      href: "/notes",
+      icon: NotebookTabs,
+    },
+    {
+      name: "Tests",
+      href: "/question-bank",
+      icon: ListChecks,
+    },
+    {
+      name: "Settings",
+      href: "/settings",
+      icon: Settings,
+    },
+  ];
 
-  {
-    name: "Decks",
-    href: "/",
-    icon: Copy,
-  },
+  const isTabActive = (href: string) =>
+    pathname === href ||
+    (href === "/" && pathname.startsWith("/deck")) ||
+    (href === "/notes" && pathname.startsWith("/notes"));
 
-  {
-    name: "Notes",
-    href: "/notes",
-    icon: NotebookTabs,
-  },
+  const desktopHeader = (
+    <header className="desktop-header">
+      <div className="desktop-header-inner">
+        <Link href="/" className="desktop-logo">
+          <span className="desktop-logo-mark">V</span>
+          <span>VisoSage</span>
+        </Link>
 
-  {
-    name: "Tests",
-    href: "/question-bank",
-    icon: ListChecks,
-  },
+        <nav className="desktop-nav">
+          {tabs.map((tab) => {
+            const Icon = tab.icon;
+            const active = isTabActive(tab.href);
 
-  {
-    name: "Settings",
-    href: "/settings",
-    icon: Settings,
-  },
-];
+            return (
+              <Link
+                key={tab.href}
+                href={tab.href}
+                className={`desktop-nav-link ${active ? "active" : ""}`}
+              >
+                <Icon size={18} />
+                <span>{tab.name}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+    </header>
+  );
 
   return (
-    <div style={styles.wrapper}>
-      {tabs.map((tab) => {
-        const Icon = tab.icon;
+    <>
+      {desktopHeader}
 
-        const isActive =
-  pathname === tab.href ||
-  (tab.href === "/" && pathname.startsWith("/deck")) ||
-  (tab.href === "/notes" && pathname.startsWith("/notes"));
-  
-        return (
-          <Link key={tab.href} href={tab.href} style={styles.link}>
-            <div style={styles.item}>
-              {/* ICON (no size change at all) */}
-              <div style={styles.iconWrap}>
-                <Icon size={26} color={isActive ? "#000" : "#999"} />
+      <div className="mobile-bottom-navbar" style={styles.wrapper}>
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+
+          const isActive = isTabActive(tab.href);
+
+          return (
+            <Link key={tab.href} href={tab.href} style={styles.link}>
+              <div style={styles.item}>
+                {/* ICON (no size change at all) */}
+                <div style={styles.iconWrap}>
+                  <Icon size={26} color={isActive ? "#000" : "#999"} />
+                </div>
+
+                {/* LABEL (fixed height → no shift) */}
+                <div
+                  style={{
+                    ...styles.label,
+                    color: isActive ? "#000" : "#999",
+                  }}
+                >
+                  {tab.name}
+                </div>
+
+                {/* INDICATOR (absolute, no layout effect) */}
+                <div
+                  style={{
+                    ...styles.indicator,
+                    opacity: isActive ? 1 : 0,
+                    transform:
+                      "translateX(-50%) scale(" + (isActive ? 1 : 0.7) + ")",
+                  }}
+                />
               </div>
-
-              {/* LABEL (fixed height → no shift) */}
-              <div
-                style={{
-                  ...styles.label,
-                  color: isActive ? "#000" : "#999",
-                }}
-              >
-                {tab.name}
-              </div>
-
-              {/* INDICATOR (absolute, no layout effect) */}
-              <div
-                style={{
-                  ...styles.indicator,
-                  opacity: isActive ? 1 : 0,
-                  transform: "translateX(-50%) scale(" + (isActive ? 1 : 0.7) + ")",
-                }}
-              />
-            </div>
-          </Link>
-        );
-      })}
-    </div>
+            </Link>
+          );
+        })}
+      </div>
+    </>
   );
 }
 
 const styles = {
   wrapper: {
-    position: "fixed",
+    position: "fixed" as const,
 
     left: "50%",
     transform: "translateX(-50%)",
@@ -132,20 +164,19 @@ const styles = {
 
   item: {
     height: "100%",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    justifyContent: "center",
+    display: "flex" as const,
+    flexDirection: "column" as const,
+    alignItems: "center" as const,
+    justifyContent: "center" as const,
 
-    position: "relative",
+    position: "relative" as const,
 
-    /* 🔥 مهم‌ترین بخش */
     minWidth: 0,
     flexShrink: 0,
   },
 
   iconWrap: {
-    height: 28, // 🔥 ثابت کردن box icon
+    height: 28,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
@@ -154,12 +185,12 @@ const styles = {
   label: {
     fontSize: 11,
     fontWeight: 500,
-    height: 14, // 🔥 جلوگیری از shift
+    height: 14,
     lineHeight: "14px",
   },
 
   indicator: {
-    position: "absolute",
+    position: "absolute" as const,
     bottom: 6,
     left: "50%",
     width: 16,

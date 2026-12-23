@@ -1,9 +1,10 @@
+//data\notes\retina\inherited-disorders.ts
 import type { Note } from "@/shared/types/note";
 
 export const IDNote: Note = {
-  key: "Inherited Disorders",
-  title: "Retina",
-
+  key: "inherited-disorders",
+  title: "Inherited Disorders",
+  chapter: 12,
   sections: [
     // =========================
     // OVERVIEW
