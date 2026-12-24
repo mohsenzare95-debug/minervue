@@ -250,4 +250,5 @@ export const anatomyQuestions: Question[] = [
   explanation:
     `The **inner–outer segment junction** consists of the **mitochondria (ellipsoid) + cilium + inner portion of the discs of the outer segment**.`,
 },
+];
   
