@@ -29,6 +29,7 @@ export default function NoteViewer({
   const [showLogin, setShowLogin] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
   const [isChapterOpen, setIsChapterOpen] = useState(true);
+  const [isMobileTocOpen, setIsMobileTocOpen] = useState(false);
 
 const goToSection = (slug: string) => {
   router.push(`/notes/${volumeSlug}/${chapterSlug}/${slug}`);
@@ -103,22 +104,115 @@ const goToSection = (slug: string) => {
       <div className="notes-desktop-layout">
 
   
-{/* Desktop Table of Contents */}
+{/* Mobile TOC Button */}
+<div className="notes-mobile-toc-bar">
+  <button
+    type="button"
+    className="notes-mobile-toc-trigger"
+    onClick={() => setIsMobileTocOpen(true)}
+  >
+    <span>Table of Contents</span>
+    <span>☰</span>
+  </button>
+</div>
+
+{/* Mobile TOC Menu */}
+{isMobileTocOpen && (
+  <div
+    className="notes-mobile-toc-overlay"
+    onClick={() => setIsMobileTocOpen(false)}
+  >
+    <div
+      className="notes-mobile-toc-drawer"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="notes-mobile-toc-header">
+        <span>Retina</span>
+
+        <button
+          type="button"
+          className="notes-mobile-toc-close"
+          onClick={() => setIsMobileTocOpen(false)}
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="notes-mobile-toc-list">
+        {chapters.map((chapter, index) => {
+          const isCurrentChapter = chapter.key === chapterSlug;
+          const isOpen = isCurrentChapter && isChapterOpen;
+
+          return (
+            <div className="notes-toc-chapter" key={chapter.key}>
+              <button
+                type="button"
+                className="notes-toc-chapter-button"
+                onClick={() => {
+                  if (isCurrentChapter) {
+                    setIsChapterOpen((prev) => !prev);
+                  } else {
+                    setIsMobileTocOpen(false);
+                    router.push(
+                      `/notes/${volumeSlug}/${chapter.key}/${chapter.sections[0].slug}`
+                    );
+                  }
+                }}
+              >
+                <span className="notes-toc-chapter-label">
+                  <span className="notes-toc-chapter-number">
+                    {chapter.chapter ?? index + 1}.
+                  </span>
+                  <span>{chapter.title}</span>
+                </span>
+
+                <span
+                  className={`notes-toc-chevron ${isOpen ? "open" : ""}`}
+                />
+              </button>
+
+              {isOpen && (
+                <div className="notes-toc-sections">
+                  {chapter.sections.map((item) => (
+                    <button
+                      key={item.slug}
+                      type="button"
+                      className={`notes-toc-section ${
+                        item.slug === currentSectionSlug ? "active" : ""
+                      }`}
+                      onClick={() => {
+                        setIsMobileTocOpen(false);
+                        router.push(
+                          `/notes/${volumeSlug}/${chapter.key}/${item.slug}`
+                        );
+                      }}
+                    >
+                      {item.title}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </div>
+)}
+
+{/* Desktop TOC */}
 <aside className="notes-toc">
 
   <div className="notes-toc-heading">
-    Contents
+    Retina
   </div>
 
-  {chapters.map((chapter) => {
+  {chapters.map((chapter, index) => {
     const isCurrentChapter = chapter.key === chapterSlug;
-    const isOpen = isCurrentChapter
-      ? isChapterOpen
-      : false;
+    const isOpen = isCurrentChapter && isChapterOpen;
 
     return (
       <div className="notes-toc-chapter" key={chapter.key}>
-
         <button
           type="button"
           className="notes-toc-chapter-button"
@@ -133,46 +227,38 @@ const goToSection = (slug: string) => {
           }}
           aria-expanded={isOpen}
         >
-          <span>
-            {chapter.chapter
-              ? `Chapter ${chapter.chapter} — ${chapter.title}`
-              : chapter.title}
+          <span className="notes-toc-chapter-label">
+            <span className="notes-toc-chapter-number">
+              {chapter.chapter ?? index + 1}.
+            </span>
+            <span>{chapter.title}</span>
           </span>
 
           <span
             className={`notes-toc-chevron ${isOpen ? "open" : ""}`}
-          >
-            ▾
-          </span>
+          />
         </button>
 
         {isOpen && (
           <div className="notes-toc-sections">
-            {chapter.sections.map((item) => {
-              const isActive =
-                isCurrentChapter &&
-                item.slug === currentSectionSlug;
-
-              return (
-                <button
-                  key={item.slug}
-                  type="button"
-                  className={`notes-toc-section ${
-                    isActive ? "active" : ""
-                  }`}
-                  onClick={() =>
-                    router.push(
-                      `/notes/${volumeSlug}/${chapter.key}/${item.slug}`
-                    )
-                  }
-                >
-                  {item.title}
-                </button>
-              );
-            })}
+            {chapter.sections.map((item) => (
+              <button
+                key={item.slug}
+                type="button"
+                className={`notes-toc-section ${
+                  item.slug === currentSectionSlug ? "active" : ""
+                }`}
+                onClick={() =>
+                  router.push(
+                    `/notes/${volumeSlug}/${chapter.key}/${item.slug}`
+                  )
+                }
+              >
+                {item.title}
+              </button>
+            ))}
           </div>
         )}
-
       </div>
     );
   })}
@@ -190,8 +276,6 @@ const goToSection = (slug: string) => {
           <div style={styles.headerBox}>
             <NoteHeader title={note.title} subtitle={section.title} />
           </div>
-
-          <div style={styles.headerDivider} />
 
           <div style={styles.contentFrame}>
             <div style={styles.contentScroll}>
@@ -361,15 +445,8 @@ const styles: Record<string, React.CSSProperties> = {
     paddingBottom: 62,
   },
 
-  headerDivider: {
-    height: 1,
-    width: "calc(100% - 48px)",
-    margin: "0 auto",
-    background: "#d6d6d6",
-  },
-
   headerBox: {
-    paddingBottom: 22,
+    paddingBottom: 0,
   },
 
   contentFrame: {

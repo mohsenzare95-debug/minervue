@@ -23,8 +23,8 @@ export default function MCQPage({
       ========================= */}
 
       <div style={styles.label}>
-        {page.label}
-      </div>
+Practice Question
+</div>
 
       {/* =========================
           QUESTION
@@ -179,7 +179,7 @@ const styles: Record<string, React.CSSProperties> = {
 
     color: "#fff",
 
-    borderRadius: 999,
+    borderRadius: 6,
 
     fontSize: 12,
 

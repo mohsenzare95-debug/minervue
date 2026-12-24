@@ -1,4 +1,4 @@
-// features/stats/components/DeckDistributionChart.tsx
+
 "use client";
 
 const PATTERNS = ["url(#p1)", "url(#p2)", "url(#p3)", "url(#p4)"];
@@ -10,7 +10,6 @@ type Props = {
   }[];
 
   range: "day" | "week" | "month" | "year";
-
   setRange: (value: "day" | "week" | "month" | "year") => void;
 };
 
@@ -36,7 +35,6 @@ export default function DeckDistributionChart({
     }[]
   >((acc, d, i) => {
     const prevEnd = acc.length ? acc[acc.length - 1].end : 0;
-
     const angle = total === 0 ? 0 : (d.value / total) * Math.PI * 2;
 
     acc.push({
@@ -62,26 +60,52 @@ export default function DeckDistributionChart({
           height={svgSize}
           viewBox={`0 0 ${svgSize} ${svgSize}`}
           style={{
-            maxWidth: "100%",
-            height: "auto",
-            overflow: "visible",
-          }}
+  maxWidth: "100%",
+  height: "auto",
+  overflow: "visible",
+  filter: "drop-shadow(0 5px 8px rgba(0,0,0,0.10))",
+  animation: "statsPieEnter 0.7s ease-out both",
+}}
         >
           <defs>
-            <pattern id="p1" width="6" height="6" patternUnits="userSpaceOnUse">
-              <path d="M0 6 L6 0" stroke="#000" />
+            <pattern
+              id="p1"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+            >
+              <path d="M0 6 L6 0" stroke="#171717" strokeWidth="1.5" />
             </pattern>
 
-            <pattern id="p2" width="8" height="8" patternUnits="userSpaceOnUse">
-              <circle cx="2" cy="2" r="1" fill="#000" />
+            <pattern
+              id="p2"
+              width="8"
+              height="8"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="2" cy="2" r="1.2" fill="#171717" />
             </pattern>
 
-            <pattern id="p3" width="6" height="6" patternUnits="userSpaceOnUse">
-              <path d="M0 0 L6 6 M6 0 L0 6" stroke="#000" />
+            <pattern
+              id="p3"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+            >
+              <path
+                d="M0 0 L6 6 M6 0 L0 6"
+                stroke="#171717"
+                strokeWidth="1.3"
+              />
             </pattern>
 
-            <pattern id="p4" width="6" height="6" patternUnits="userSpaceOnUse">
-              <path d="M0 3 L6 3" stroke="#000" />
+            <pattern
+              id="p4"
+              width="6"
+              height="6"
+              patternUnits="userSpaceOnUse"
+            >
+              <path d="M0 3 L6 3" stroke="#171717" strokeWidth="1.5" />
             </pattern>
           </defs>
 
@@ -92,7 +116,6 @@ export default function DeckDistributionChart({
 
             const angle = s.end - s.start;
             const large = angle > Math.PI ? 1 : 0;
-
             const safeAngle =
               angle === Math.PI * 2 ? Math.PI * 1.999 : angle;
 
@@ -109,36 +132,36 @@ export default function DeckDistributionChart({
                   Z
                 `}
                 fill={s.pattern}
-                stroke="#000"
+                stroke="#171717"
                 strokeWidth="2"
               />
             );
           })}
 
-          {/* PERCENT BOX (NEW) */}
+          {/* PERCENTAGES */}
           {slices.map((s, i) => {
             const mid = (s.start + s.end) / 2;
-
-            const px = center + (r * 0.45) * Math.cos(mid);
-            const py = center + (r * 0.45) * Math.sin(mid);
-
-            const percent = total ? Math.round((s.value / total) * 100) : 0;
+            const px = center + r * 0.45 * Math.cos(mid);
+            const py = center + r * 0.45 * Math.sin(mid);
+            const percent = Math.round((s.value / total) * 100);
 
             return (
               <g key={`pct-${i}`}>
                 <rect
-                  x={px - 18}
+                  x={px - 19}
                   y={py - 12}
-                  width={36}
+                  width={38}
                   height={24}
                   rx={6}
-                  fill="#000"
+                  fill="#12444b"
                 />
+
                 <text
                   x={px}
                   y={py}
-                  fill="#fff"
+                  fill="#ffffff"
                   fontSize="11"
+                  fontWeight="600"
                   textAnchor="middle"
                   dominantBaseline="middle"
                   fontFamily="Inter, system-ui, -apple-system, sans-serif"
@@ -149,11 +172,10 @@ export default function DeckDistributionChart({
             );
           })}
 
-          {/* CONNECTORS */}
+          {/* CONNECTORS AND LABELS */}
           {slices.map((s, i) => {
             const mid = (s.start + s.end) / 2;
 
-            // start slightly outside slice
             const innerR = r * 0.85;
             const x1 = center + innerR * Math.cos(mid);
             const y1 = center + innerR * Math.sin(mid);
@@ -164,35 +186,29 @@ export default function DeckDistributionChart({
             const dx = x2 - x1;
             const dy = y2 - y1;
 
-            // TRUE cubic bezier (smooth + natural)
-            const cx1 = x1 + dx * 0.3 + (-dy * 0.2);
-            const cy1 = y1 + dy * 0.3 + (dx * 0.2);
+            const cx1 = x1 + dx * 0.3 - dy * 0.2;
+            const cy1 = y1 + dy * 0.3 + dx * 0.2;
 
-            const cx2 = x1 + dx * 0.7 + (-dy * 0.2);
-            const cy2 = y1 + dy * 0.7 + (dx * 0.2);
+            const cx2 = x1 + dx * 0.7 - dy * 0.2;
+            const cy2 = y1 + dy * 0.7 + dx * 0.2;
 
             const isRight = x2 > center;
 
             return (
               <g key={`conn-${i}`}>
-                {/* curve */}
                 <path
                   d={`
                     M ${x1} ${y1}
                     C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}
                   `}
-                  stroke="#333"
+                  stroke="#789895"
                   strokeWidth="1.3"
                   fill="none"
                 />
 
-                {/* DOT START */}
-                <circle cx={x1} cy={y1} r={3} fill="#000" />
+                <circle cx={x1} cy={y1} r={3} fill="#12444b" />
+                <circle cx={x2} cy={y2} r={3} fill="#12444b" />
 
-                {/* DOT END */}
-                <circle cx={x2} cy={y2} r={3} fill="#000" />
-
-                {/* LABEL */}
                 <text
                   x={x2 + (isRight ? 10 : -10)}
                   y={y2}
@@ -200,7 +216,7 @@ export default function DeckDistributionChart({
                   fontFamily="Inter, system-ui, -apple-system, sans-serif"
                   textAnchor={isRight ? "start" : "end"}
                   dominantBaseline="middle"
-                  fill="#111"
+                  fill="#12444b"
                 >
                   {s.name.charAt(0).toUpperCase() + s.name.slice(1)}
                 </text>
@@ -210,73 +226,59 @@ export default function DeckDistributionChart({
         </svg>
       )}
 
-      {/* Legend */}
+      {/* LEGEND */}
       {total !== 0 && (
         <div style={styles.legend}>
           {slices.map((s, i) => {
-            const percent = total
-              ? Math.round((s.value / total) * 100)
-              : 0;
+            const percent = Math.round((s.value / total) * 100);
 
             return (
-              <div
-  key={s.name}
-  style={styles.legendItem}
->
-  <svg
-  width="35"
-  height="42"
-  viewBox="0 0 36 42"
-  style={{
-    flexShrink: 0,
-    transform: "rotate(135deg)",
-  }}
->
-  <path
-    d="
-      M 18 4
-      L 32 34
-      A 20 20 0 0 1 4 34
-      Z
-    "
-    fill={s.pattern}
-    stroke="#111"
-    strokeWidth="1.5"
-  />
-</svg>
+              <div key={`${s.name}-${i}`} style={styles.legendItem}>
+                <div
+                  style={{
+                    ...styles.legendSwatch,
+                    backgroundImage: `url(#${`p${(i % 4) + 1}`})`,
+                  }}
+                >
+                  <svg width="12" height="32" viewBox="0 0 12 32">
+                    <rect
+                      x="1"
+                      y="1"
+                      width="10"
+                      height="30"
+                      rx="2"
+                      fill={s.pattern}
+                      stroke="#171717"
+                      strokeWidth="1"
+                    />
+                  </svg>
+                </div>
 
-  <div style={styles.legendContent}>
-    <div style={styles.legendText}>
-      <div style={styles.legendName}>
-        {s.name}
-      </div>
+                <div style={styles.legendContent}>
+                  <div style={styles.legendText}>
+                    <div style={styles.legendName}>{s.name}</div>
+                    <div style={styles.legendMeta}>{s.value} cards</div>
+                  </div>
 
-      <div style={styles.legendMeta}>
-        {s.value} cards
-      </div>
-    </div>
-
-    <div style={styles.legendPercent}>
-      {percent}%
-    </div>
-  </div>
-</div>
+                  <div style={styles.legendPercent}>{percent}%</div>
+                </div>
+              </div>
             );
           })}
         </div>
       )}
 
+      {/* RANGE SELECTOR */}
       <div style={styles.row}>
         {(["day", "week", "month", "year"] as const).map((r) => (
           <button
             key={r}
-            onClick={() => {
-              console.log("CLICKED:", r);
-              setRange(r);
-            }}
+            onClick={() => setRange(r)}
             style={{
               ...styles.btn,
-              opacity: range === r ? 1 : 0.65,
+              background: range === r ? "#12444b" : "#ffffff",
+              color: range === r ? "#ffffff" : "#12444b",
+              borderColor: range === r ? "#12444b" : "#dce9e8",
             }}
           >
             {r}
@@ -291,36 +293,42 @@ export default function DeckDistributionChart({
   );
 }
 
-const styles = {
+const styles: Record<string, React.CSSProperties> = {
   chartContainer: {
-    width: "100%",
-    maxWidth: "520px",
-    minWidth: 0,
-    margin: "0 auto",
-    display: "flex",
-    flexDirection: "column",
-    alignItems: "center",
-    padding: 17,
-    borderRadius: 8,
-    background: "var(--card)",
-    border: "1px solid var(--border)",
-  },
+  width: "100%",
+  maxWidth: 520,
+  minWidth: 0,
+  margin: "0 auto",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  padding: 17,
+  borderRadius: 10,
+  background: "rgba(255,255,255,0.82)",
+  border: "1px solid #e3ecea",
+  boxShadow: "0 4px 18px rgba(18,68,75,0.055)",
+  boxSizing: "border-box",
+  backdropFilter: "blur(8px)",
+},
 
   title: {
-    fontWeight: 600,
+    fontWeight: 700,
+    fontSize: 16,
+    color: "#12444b",
+    textAlign: "center",
     marginBottom: 12,
   },
 
   titleDivider: {
     width: 150,
     height: 2,
-    background: "#111",
+    background: "#dce9e8",
     borderRadius: 999,
     marginBottom: 1,
   },
 
   empty: {
-    color: "#999",
+    color: "#718080",
     fontSize: 14,
     padding: 40,
   },
@@ -329,88 +337,92 @@ const styles = {
     width: "100%",
     marginTop: 4,
     marginBottom: 18,
-
     display: "grid",
-    gridTemplateColumns:
-      "repeat(auto-fit,minmax(140px,1fr))",
-    gap: 12,
+    gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))",
+    gap: 10,
   },
 
   legendItem: {
-  display: "flex",
-  alignItems: "center",
+    display: "flex",
+    alignItems: "center",
+    gap: 9,
+    padding: "10px 9px",
+    border: "1px solid #e3ecea",
+    borderRadius: 8,
+    background: "#ffffff",
+    minWidth: 0,
+    boxSizing: "border-box",
+  },
 
-  gap: 2,
-  padding: "10px 8px",
+  legendSwatch: {
+    width: 14,
+    height: 34,
+    flexShrink: 0,
+    display: "flex",
+    alignItems: "center",
+  },
 
-  border: "1px solid #eee",
-  borderRadius: 10,
-
-  background: "#fff",
-},
+  legendContent: {
+    flex: 1,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    minWidth: 0,
+    gap: 6,
+  },
 
   legendText: {
     display: "flex",
     flexDirection: "column",
+    minWidth: 0,
   },
 
   legendName: {
     fontSize: 13,
     fontWeight: 600,
-    color: "#111",
+    color: "#12444b",
     lineHeight: 1.2,
+    overflowWrap: "anywhere",
   },
 
   legendMeta: {
     marginTop: 3,
-
     fontSize: 11,
-
-    color: "#777",
-
+    color: "#718080",
     lineHeight: 1.2,
+  },
+
+  legendPercent: {
+    fontSize: 13,
+    fontWeight: 700,
+    color: "#12444b",
+    flexShrink: 0,
   },
 
   row: {
     marginTop: 12,
     display: "flex",
-    gap: 10,
+    gap: 9,
     flexWrap: "wrap",
     justifyContent: "center",
   },
 
   btn: {
-    padding: "6px 16px",
-    borderRadius: 10,
-    border: "1px solid #ddd",
-    background: "#fff",
+    padding: "7px 16px",
+    borderRadius: 8,
+    border: "1px solid #dce9e8",
+    background: "#ffffff",
+    color: "#12444b",
     fontSize: 13,
+    fontWeight: 600,
     cursor: "pointer",
+    transition: "all .2s ease",
   },
 
   note: {
     marginTop: 12,
     fontSize: 11.5,
-    color: "#666",
+    color: "#718080",
     textAlign: "center",
   },
-
-  legendContent: {
-  flex: 1,
-
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "space-between",
-
-  minWidth: 0,
-},
-
-legendPercent: {
-  fontSize: 13,
-  fontWeight: 600,
-  color: "#111",
-  flexShrink: 0,
-  marginLeft: 12,
-  marginRight: 4,
-},
 };

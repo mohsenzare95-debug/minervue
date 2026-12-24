@@ -72,8 +72,8 @@ export default function FillBlankPage({
       ========================= */}
 
       <div style={styles.label}>
-        {page.label}
-      </div>
+Fill in the Blanks
+</div>
 
       {/* =========================
           QUESTION
@@ -84,15 +84,29 @@ export default function FillBlankPage({
         {renderInlineMarkdown(parts[0])}
 
         <span
-          style={{
-            ...styles.blank,
-            ...(showAnswer
-              ? styles.revealed
-              : {}),
-          }}
-        >
-          {showAnswer ? page.answer : "\u00A0"}
-        </span>
+  style={{
+    ...styles.blank,
+    ...(showAnswer ? styles.revealed : {}),
+  }}
+>
+  <span
+    style={{
+      gridArea: "1 / 1",
+      visibility: showAnswer ? "visible" : "hidden",
+    }}
+  >
+    {page.answer}
+  </span>
+
+  <span
+    style={{
+      gridArea: "1 / 1",
+      visibility: showAnswer ? "hidden" : "visible",
+    }}
+  >
+    {"\u00A0"}
+  </span>
+</span>
 
         {renderInlineMarkdown(parts[1])}
 
@@ -150,7 +164,7 @@ const styles: Record<string, React.CSSProperties> = {
 
     color: "#12444b",
 
-    borderRadius: 999,
+    borderRadius: 6,
 
     fontSize: 12,
 
@@ -176,38 +190,41 @@ const styles: Record<string, React.CSSProperties> = {
   ========================= */
 
   blank: {
-    display: "inline-block",
+  display: "inline-grid",
 
-    minWidth: 72,
+  gridTemplateColumns: "max-content",
 
-    height: 25,
+  minWidth: 72,
 
-    margin: "0 4px",
+  minHeight: 25,
 
-    verticalAlign: "middle",
+  padding: "0 7px",
 
-    borderBottom:
-      "2px solid #12444b",
+  margin: "0 4px",
 
-    transition:
-      "all .2s ease",
-  },
+  boxSizing: "border-box",
 
-  revealed: {
-    minWidth: 52,
+  verticalAlign: "middle",
 
-    padding: "0 7px",
+  alignItems: "center",
+  justifyItems: "center",
 
-    background: "#dce9e8",
+  borderBottom: "2px solid #12444b",
 
-    color: "#12444b",
+  transition: "background .2s ease",
+},
 
-    fontWeight: 600,
+revealed: {
+  background: "#dce9e8",
 
-    borderRadius: 5,
+  color: "#12444b",
 
-    borderBottom: "none",
-  },
+  fontWeight: 600,
+
+  borderRadius: 5,
+
+  borderBottom: "none",
+},
 
   /* =========================
      LIGHT BULB

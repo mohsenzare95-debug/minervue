@@ -1,4 +1,4 @@
-//notes\components\reader\NotePage.tsx
+//features\notes\components\reader\NotePage.tsx
 import React from "react";
 import type { NotePage } from "@/shared/types/note";
 import type { CSSProperties } from "react";
@@ -17,8 +17,8 @@ export default function NotePage({
       ========================= */}
 
       <div style={styles.label}>
-        {page.label}
-      </div>
+  Notes
+</div>
 
       {/* =========================
           TEXT
@@ -81,7 +81,7 @@ const styles: Record<string, CSSProperties> = {
     background: "#dce9e8",
     color: "#12444b",
 
-    borderRadius: 999,
+    borderRadius: 6,
 
     fontSize: 12,
     fontWeight: 600,

@@ -1,4 +1,4 @@
-//features\stats\components\DailyActivityChart.tsx
+
 "use client";
 
 type Props = {
@@ -17,10 +17,10 @@ export default function DailyActivityChart({
   scale,
 }: Props) {
   const CHART_HEIGHT = 220;
-
   const maxScale = scale?.maxScale ?? 1;
 
   let ticks = scale?.ticks ?? [maxScale];
+
   if (!ticks.includes(maxScale)) {
     ticks = [...ticks, maxScale];
   }
@@ -29,12 +29,11 @@ export default function DailyActivityChart({
 
   return (
     <div style={styles.wrapper}>
-      {/* HEADER */}
       <div style={styles.header}>
         <div style={styles.titleBlock}>
-          <div style={styles.topTitle}>Daily Activity</div>
-          <div style={styles.subTitle}>
-            based on cards number
+          <div style={styles.titleLine}>
+            <div style={styles.topTitle}>Daily Activity</div>
+            <div style={styles.subTitle}>based on cards number</div>
           </div>
         </div>
 
@@ -42,55 +41,46 @@ export default function DailyActivityChart({
           <button
             onClick={onPrevMonth}
             style={styles.navBtn}
+            aria-label="Previous month"
           >
             ←
           </button>
 
-          <div style={styles.monthTitle}>
-            {monthLabel}
-          </div>
+          <div style={styles.monthTitle}>{monthLabel}</div>
 
           <button
             onClick={onNextMonth}
             style={styles.navBtn}
+            aria-label="Next month"
           >
             →
           </button>
         </div>
       </div>
 
-      {/* CHART */}
       <div style={styles.chartContainer}>
-        {/* Y AXIS */}
         <div style={styles.yAxis}>
-          {sortedTicks
-            .slice()
-            .reverse()
-            .map((tick, i) => {
-              const perc =
-                (tick / maxScale) * 100;
+          {sortedTicks.slice().reverse().map((tick, i) => {
+            const perc = (tick / maxScale) * 100;
 
-              return (
-                <div
-                  key={i}
-                  style={{
-                    ...styles.yTick,
-                    bottom: `${perc}%`,
-                  }}
-                >
-                  {tick}
-                </div>
-              );
-            })}
+            return (
+              <div
+                key={i}
+                style={{
+                  ...styles.yTick,
+                  bottom: `${perc}%`,
+                }}
+              >
+                {tick}
+              </div>
+            );
+          })}
         </div>
 
-        {/* BODY */}
         <div style={styles.chartBody}>
-          {/* GRID */}
           <div style={styles.grid}>
             {sortedTicks.map((tick, i) => {
-              const perc =
-                (tick / maxScale) * 100;
+              const perc = (tick / maxScale) * 100;
 
               return (
                 <div
@@ -104,24 +94,13 @@ export default function DailyActivityChart({
             })}
           </div>
 
-          {/* BARS */}
           <div style={styles.bars}>
             {data.map((d, i) => {
-              const ratio =
-                maxScale > 0
-                  ? d.value / maxScale
-                  : 0;
-
-              const height = Math.max(
-                6,
-                ratio * CHART_HEIGHT
-              );
+              const ratio = maxScale > 0 ? d.value / maxScale : 0;
+              const height = Math.max(6, ratio * CHART_HEIGHT);
 
               return (
-                <div
-                  key={i}
-                  style={styles.barWrap}
-                >
+                <div key={i} style={styles.barWrap}>
                   <div
                     style={{
                       ...styles.bar,
@@ -133,7 +112,6 @@ export default function DailyActivityChart({
             })}
           </div>
 
-          {/* X AXIS */}
           <div style={styles.xAxis} />
         </div>
       </div>
@@ -141,73 +119,92 @@ export default function DailyActivityChart({
   );
 }
 
-const styles: Record<
-  string,
-  React.CSSProperties
-> = {
+const styles: Record<string, React.CSSProperties> = {
   wrapper: {
-    width: "100%",
-    padding: 14,
-    borderRadius: 8,
-    background: "var(--card)",
-    border: "1px solid var(--border)",
-  },
+  width: "100%",
+  padding: 16,
+  borderRadius: 10,
+  background: "#ffffff",
+  border: "1px solid #e5e5e5",
+  boxSizing: "border-box",
+},
 
   header: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    marginBottom: 12,
+    gap: 12,
+    marginBottom: 18,
+    flexWrap: "wrap",
   },
 
   titleBlock: {
+    minWidth: 0,
+  },
+
+  titleLine: {
     display: "flex",
-    flexDirection: "column",
-    gap: 2,
+    alignItems: "baseline",
+    flexWrap: "wrap",
+    columnGap: 8,
+    rowGap: 2,
   },
 
   topTitle: {
     fontSize: 16,
     fontWeight: 700,
+    color: "#12444b",
+    whiteSpace: "nowrap",
   },
 
   subTitle: {
-    fontSize: 12,
-    color: "#666",
+    fontSize: 11,
+    color: "#718080",
+    whiteSpace: "nowrap",
   },
 
   nav: {
     display: "flex",
     alignItems: "center",
-    gap: 10,
+    gap: 9,
   },
 
   monthTitle: {
+    minWidth: 112,
+    textAlign: "center",
     fontSize: 14,
-    fontWeight: 600,
+    fontWeight: 700,
+    color: "#12444b",
+    whiteSpace: "nowrap",
   },
 
   navBtn: {
-    width: 34,
-    height: 34,
-    borderRadius: 8,
-    border: "1px solid #ddd",
-    background: "#fff",
+    width: 32,
+    height: 32,
+    borderRadius: 9,
+    border: "1px solid #dce9e8",
+    background: "#dce9e8",
+    color: "#12444b",
     cursor: "pointer",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+    fontSize: 19,
+    fontWeight: 700,
+    lineHeight: 1,
+    transition: "all .2s ease",
   },
 
   chartContainer: {
     display: "flex",
-    gap: 6,
+    gap: 8,
     alignItems: "stretch",
     height: 220,
   },
 
   yAxis: {
-    width: 10,
+    width: 24,
+    flexShrink: 0,
     position: "relative",
     height: 220,
   },
@@ -217,15 +214,17 @@ const styles: Record<
     right: 0,
     transform: "translateY(50%)",
     fontSize: 11,
-    color: "var(--muted)",
+    color: "#718080",
     textAlign: "right",
   },
 
   chartBody: {
-    flex: 1,
-    position: "relative",
-    height: 220,
-  },
+  flex: 1,
+  minWidth: 0,
+  position: "relative",
+  height: 220,
+  background: "#ffffff",
+},
 
   grid: {
     position: "absolute",
@@ -238,31 +237,30 @@ const styles: Record<
     left: 0,
     right: 0,
     height: 0,
-    borderTop: "1px dashed rgba(0,0,0,0.12)",
+    borderTop: "1px dashed rgba(18,68,75,0.12)",
   },
 
   bars: {
-    position: "absolute",
-    bottom: 0,
-    left: 0,
-    right: 0,
-    height: "100%",
-    display: "flex",
-    alignItems: "flex-end",
-    gap: 3,
-  },
+  position: "absolute",
+  inset: 0,
+  display: "flex",
+  alignItems: "stretch",
+  gap: 3,
+},
+
+ bar: {
+  width: "100%",
+  background: "#171717",
+  borderRadius: "3px 3px 0 0",
+},
 
   barWrap: {
     flex: 1,
+    minWidth: 0,
     display: "flex",
     alignItems: "flex-end",
   },
 
-  bar: {
-    width: "100%",
-    background: "#000",
-    borderRadius: 3,
-  },
 
   xAxis: {
     position: "absolute",
@@ -270,6 +268,6 @@ const styles: Record<
     left: 0,
     right: 0,
     height: 1,
-    background: "rgba(0,0,0,0.25)",
+    background: "rgba(18,68,75,0.25)",
   },
 };

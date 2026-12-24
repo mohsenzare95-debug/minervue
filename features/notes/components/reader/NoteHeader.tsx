@@ -22,21 +22,23 @@ export default function NoteHeader({
 const styles: Record<string, React.CSSProperties> = {
   header: {
     textAlign: "center",
-    padding: "20px 20px 18px",
+    padding: "24px 20px 22px",
+    background: "#12444b",
+    borderRadius: 8,
   },
 
   title: {
     fontSize: 30,
-    fontWeight: 400,
+    fontWeight: 500,
     letterSpacing: "-0.8px",
-    color: "#111",
+    color: "#ffffff",
     lineHeight: 1.1,
   },
 
   subtitle: {
-    marginTop: 6,
+    marginTop: 8,
     fontSize: 13,
-    color: "#666",
+    color: "#dce9e8",
     fontWeight: 400,
   },
 };
