@@ -22,15 +22,30 @@ export type NotePage =
       type: "fillBlank";
       label: string;
       text: string;
-      answer: string;
       image?: string;
-    };
+    } & (
+      | {
+          answer: string;
+          answers?: never;
+        }
+      | {
+          answers: string[];
+          answer?: never;
+        }
+    );
+
+  export type NoteImage = {
+  id: string;
+  src: string;
+  alt?: string;
+};
 
 export type NoteSection = {
-  slug: string; // unique within its chapter
-  title: string; // subtitle = page name
+  slug: string;
+  title: string;
   description?: string;
   pages: NotePage[];
+  images?: NoteImage[];
 };
 
 // One chapter

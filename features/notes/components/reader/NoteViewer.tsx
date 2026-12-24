@@ -1,12 +1,15 @@
 //notes\components\reader\NoteViewer.tsx
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import type { Note, NoteVolume } from "@/shared/types/note";
 import NoteHeader from "./NoteHeader";
 import NotePageRenderer from "./NotePageRenderer";
+import VolumePhotoArchive, {
+  type VolumeArchiveItem,
+} from "./VolumePhotoArchive";
 import { useAuthSession } from "@/features/auth/hooks/useAuthSession";
 import { SignInForm } from "@/features/auth/components/SignInForm";
 import { SignUpForm } from "@/features/auth/components/SignUpForm";
@@ -41,9 +44,37 @@ const goToSection = (slug: string) => {
 
   const section = note.sections[currentSectionIndex];
 
-  if (!section) {
-    return null;
-  }
+// Collect all images from every chapter in this volume
+const archiveImages: VolumeArchiveItem[] = chapters.flatMap(
+  (chapter) =>
+    chapter.sections.flatMap((item) =>
+      (item.images ?? []).map((image) => ({
+        ...image,
+        archiveKey: `${chapter.key}:${item.slug}:${image.id}`,
+        chapterTitle: chapter.title,
+        sectionTitle: item.title,
+      }))
+    )
+);
+
+// Default image of the currently selected section
+const initialImageKey =
+  section?.images?.[0]
+    ? `${note.key}:${section.slug}:${section.images[0].id}`
+    : null;
+
+// Currently selected archive image
+const [selectedImageKey, setSelectedImageKey] =
+  useState<string | null>(initialImageKey);
+
+// Select the first image whenever the section changes
+useEffect(() => {
+  setSelectedImageKey(initialImageKey);
+}, [initialImageKey]);
+
+if (!section) {
+  return null;
+}
 
   const isFirstSection = currentSectionIndex === 0;
   const isLastSection = currentSectionIndex === note.sections.length - 1;
@@ -280,10 +311,13 @@ const goToSection = (slug: string) => {
           <div style={styles.contentFrame}>
             <div style={styles.contentScroll}>
               {visiblePages.map((page) => (
-                <div key={page.id} style={styles.sectionPage}>
-                  <NotePageRenderer page={page} />
-                </div>
-              ))}
+  <div key={page.id} style={styles.sectionPage}>
+    <NotePageRenderer
+      page={page}
+      images={section.images}
+    />
+  </div>
+))}
 
               {lockedPages.length > 0 && (
                 <div style={styles.lockedContent}>
@@ -297,10 +331,13 @@ const goToSection = (slug: string) => {
                     aria-hidden={isLocked}
                   >
                     {lockedPages.map((page) => (
-                      <div key={page.id} style={styles.sectionPage}>
-                        <NotePageRenderer page={page} />
-                      </div>
-                    ))}
+  <div key={page.id} style={styles.sectionPage}>
+    <NotePageRenderer
+      page={page}
+      images={section.images}
+    />
+  </div>
+))}
                   </div>
 
                   {isLocked && (
@@ -379,6 +416,12 @@ const goToSection = (slug: string) => {
           </div>
         </div>
       </div>
+        {/* Volume Photo Archive */}
+      <VolumePhotoArchive
+        images={archiveImages}
+        selectedImageKey={selectedImageKey}
+        onSelectImage={setSelectedImageKey}
+      />
       </div>
 
       
@@ -418,7 +461,7 @@ const styles: Record<string, React.CSSProperties> = {
   readerWrapper: {
     position: "relative",
     width: "100%",
-    maxWidth: 900,
+  maxWidth: "none",
   },
 
   backPaper1: {

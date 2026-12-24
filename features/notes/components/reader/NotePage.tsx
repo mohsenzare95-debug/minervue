@@ -1,13 +1,15 @@
 //features\notes\components\reader\NotePage.tsx
 import React from "react";
-import type { NotePage } from "@/shared/types/note";
+import type { NotePage, NoteImage } from "@/shared/types/note";
 import type { CSSProperties } from "react";
 import MarkdownText from "./MarkdownText";
 
 export default function NotePage({
   page,
+  images = [],
 }: {
   page: Extract<NotePage, { type: "note" }>;
+  images?: NoteImage[];
 }) {
   return (
     <section style={styles.page}>
@@ -24,11 +26,12 @@ export default function NotePage({
           TEXT
       ========================= */}
 
-      <MarkdownText
-  style={styles.text}
->
-  {page.text}
-</MarkdownText>
+            <MarkdownText
+        style={styles.text}
+        images={images}
+      >
+        {page.text}
+      </MarkdownText>
 
       {/* =========================
           IMAGE

@@ -4,16 +4,30 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import type { ReactNode, CSSProperties } from "react";
 import { renderNoteDescription } from "@/shared/icons/renderNoteDescription";
-
+import type { NoteImage } from "@/shared/types/note";
 export default function MarkdownText({
   children,
   style,
   inline = false,
+  images = [],
 }: {
   children: string;
   style?: CSSProperties;
   inline?: boolean;
+  images?: NoteImage[];
 }) {
+    const markdownContent = children.replace(
+    /\[\[image:([a-zA-Z0-9_-]+)\]\]/g,
+    (_, imageId: string) => {
+      const image = images.find(
+        (item) => item.id === imageId
+      );
+
+      if (!image) return "";
+
+      return `![${image.alt ?? ""}](${image.src})`;
+    }
+  );
   return (
     <div
       style={{
@@ -38,8 +52,8 @@ export default function MarkdownText({
             </p>
           ),
         }}
-      >
-        {children}
+            >
+        {markdownContent}
       </ReactMarkdown>
     </div>
   );
@@ -85,6 +99,18 @@ const mdComponents = {
       {renderMarkdownChildren(children)}
     </em>
   ),
+
+    img: ({ src, alt }: { src?: string; alt?: string }) => (
+  <img
+    className="note-inline-image"
+    src={src}
+    alt={alt ?? ""}
+    draggable={false}
+    loading="lazy"
+    decoding="async"
+    style={styles.image}
+  />
+),
 
   h1: ({ children }: { children?: ReactNode }) => (
     <h1 style={styles.h1}>
@@ -278,4 +304,23 @@ td: {
   border: "1px solid #d9d9d9",
   color: "#333",
 },
+
+  image: {
+    display: "block",
+
+    width: "100%",
+    maxWidth: "100%",
+
+    height: "auto",
+
+    margin: "24px auto",
+
+    boxSizing: "border-box",
+
+    border: "3px solid #151515",
+
+    borderRadius: 8,
+
+    objectFit: "contain",
+  },
 };

@@ -1,4 +1,4 @@
-//features\notes\components\reader\FillBlankPage.tsx
+
 "use client";
 
 import React, { useState } from "react";
@@ -64,6 +64,11 @@ export default function FillBlankPage({
 
   const parts = page.text.split("______");
 
+  const answers =
+    "answers" in page
+      ? page.answers
+      : [page.answer];
+
   return (
     <section style={styles.page}>
 
@@ -72,8 +77,8 @@ export default function FillBlankPage({
       ========================= */}
 
       <div style={styles.label}>
-Fill in the Blanks
-</div>
+        Fill in the Blanks
+      </div>
 
       {/* =========================
           QUESTION
@@ -81,42 +86,51 @@ Fill in the Blanks
 
       <div style={styles.text}>
 
-        {renderInlineMarkdown(parts[0])}
+        {parts.map((part, index) => (
+          <React.Fragment key={index}>
 
-        <span
-  style={{
-    ...styles.blank,
-    ...(showAnswer ? styles.revealed : {}),
-  }}
->
-  <span
-    style={{
-      gridArea: "1 / 1",
-      visibility: showAnswer ? "visible" : "hidden",
-    }}
-  >
-    {page.answer}
-  </span>
+            {renderInlineMarkdown(part)}
 
-  <span
-    style={{
-      gridArea: "1 / 1",
-      visibility: showAnswer ? "hidden" : "visible",
-    }}
-  >
-    {"\u00A0"}
-  </span>
-</span>
+            {index < parts.length - 1 && (
+              <span
+                style={{
+                  ...styles.blank,
+                  ...(showAnswer ? styles.revealed : {}),
+                }}
+              >
+                <span
+                  style={{
+                    gridArea: "1 / 1",
+                    visibility: showAnswer ? "visible" : "hidden",
+                  }}
+                >
+                  {answers[index] ?? "\u00A0"}
+                </span>
 
-        {renderInlineMarkdown(parts[1])}
+                <span
+                  style={{
+                    gridArea: "1 / 1",
+                    visibility: showAnswer ? "hidden" : "visible",
+                  }}
+                >
+                  {"\u00A0"}
+                </span>
+              </span>
+            )}
+
+          </React.Fragment>
+        ))}
 
         {/* LIGHTBULB */}
+
         <button
           type="button"
           onClick={() =>
             setShowAnswer((prev) => !prev)
           }
-          aria-label="Reveal answer"
+          aria-label={
+            showAnswer ? "Hide answers" : "Reveal answers"
+          }
           style={{
             ...styles.bulbButton,
             ...(showAnswer
@@ -137,7 +151,7 @@ Fill in the Blanks
       ========================= */}
 
       <div style={styles.hint}>
-        Click the light bulb to reveal the answer.
+        Click the light bulb to reveal the answers.
       </div>
 
     </section>
@@ -190,41 +204,41 @@ const styles: Record<string, React.CSSProperties> = {
   ========================= */
 
   blank: {
-  display: "inline-grid",
+    display: "inline-grid",
 
-  gridTemplateColumns: "max-content",
+    gridTemplateColumns: "max-content",
 
-  minWidth: 72,
+    minWidth: 72,
 
-  minHeight: 25,
+    minHeight: 25,
 
-  padding: "0 7px",
+    padding: "0 7px",
 
-  margin: "0 4px",
+    margin: "0 4px",
 
-  boxSizing: "border-box",
+    boxSizing: "border-box",
 
-  verticalAlign: "middle",
+    verticalAlign: "middle",
 
-  alignItems: "center",
-  justifyItems: "center",
+    alignItems: "center",
+    justifyItems: "center",
 
-  borderBottom: "2px solid #12444b",
+    borderBottom: "2px solid #12444b",
 
-  transition: "background .2s ease",
-},
+    transition: "background .2s ease",
+  },
 
-revealed: {
-  background: "#dce9e8",
+  revealed: {
+    background: "#dce9e8",
 
-  color: "#12444b",
+    color: "#12444b",
 
-  fontWeight: 600,
+    fontWeight: 600,
 
-  borderRadius: 5,
+    borderRadius: 5,
 
-  borderBottom: "none",
-},
+    borderBottom: "none",
+  },
 
   /* =========================
      LIGHT BULB

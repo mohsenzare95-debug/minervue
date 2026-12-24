@@ -9,11 +9,18 @@ export const cardiovascularRetina: Note = {
       "slug": "hypertensive-retinopathy",
       "title": "Hypertensive Retinopathy",
       "description": "Hypertensive Retinopathy",
+      images: [
+  {
+    id: "hypertensive-retinopathy-stage-4",
+    src: "/images/retina/chapter-6/hypertensive-retinopathy-stage-4.png",
+    alt: "Hypertensive retinopathy stage 4 showing FIPTs and CWSs",
+  },
+],
       "pages": [
         {
           "type": "note",
           "label": "Definition and clinical features",
-          "text": "## Definition of hypertension\n\n| Category | Systolic blood pressure (SBP) | Diastolic blood pressure (DBP) |\n|---|---:|---:|\n| **Elevated blood pressure** | 120–129 mmHg | <80 mmHg |\n| **Stage I hypertension** | 130–139 mmHg | 80–89 mmHg |\n| **Stage II hypertension** | >139 mmHg | >89 mmHg |\n\nHypertensive retinopathy predominantly affects the **arterioles and capillaries**, resulting in impaired autoregulation and retinal nonperfusion. By contrast, diabetic retinopathy initially involves the **venules**.\n\n## Clinical examination\n\n- **Acute elevation of blood pressure:** Focal intraretinal periarteriolar transudates (FIPTs) and cotton-wool spots (CWSs).\n- **Chronic hypertension:** Microaneurysms, intraretinal microvascular abnormalities (IRMA), blot hemorrhages, other retinal hemorrhages, venous beading, and neovascularization.\n\n## FIPTs versus CWSs\n\n| Feature | CWS | FIPT |\n|---|---|---|\n| Site of occlusion | Capillary | Precapillary arteriole / terminal arteriole |\n| Appearance | Superficial, white, and relatively large | Deeper, yellow, and small |\n| Fluorescein angiography | Nonperfusion / hypofluorescence | Punctate hyperfluorescence |",
+          "text": "## Definition of hypertension\n\n| Category | Systolic blood pressure (SBP) | Diastolic blood pressure (DBP) |\n|---|---:|---:|\n| **Elevated blood pressure** | 120–129 mmHg | <80 mmHg |\n| **Stage I hypertension** | 130–139 mmHg | 80–89 mmHg |\n| **Stage II hypertension** | >139 mmHg | >89 mmHg |\n\nHypertensive retinopathy predominantly affects the **arterioles and capillaries**, resulting in impaired autoregulation and retinal nonperfusion. By contrast, diabetic retinopathy initially involves the **venules**.\n\n## Clinical examination\n\n- **Acute elevation of blood pressure:** Focal intraretinal periarteriolar transudates (FIPTs) and cotton-wool spots (CWSs).\n- **Chronic hypertension:** Microaneurysms, intraretinal microvascular abnormalities (IRMA), blot hemorrhages, other retinal hemorrhages, venous beading, and neovascularization.\n\n## FIPTs versus CWSs\n\n| Feature | CWS | FIPT |\n|---|---|---|\n| Site of occlusion | Capillary | Precapillary arteriole / terminal arteriole |\n| Appearance | Superficial, white, and relatively large | Deeper, yellow, and small |\n| Fluorescein angiography | Nonperfusion / hypofluorescence | Punctate hyperfluorescence |\n\n[[image:hypertensive-retinopathy-stage-4]]",
           "id": "retina_6_1"
         },
         {
@@ -56,11 +63,18 @@ export const cardiovascularRetina: Note = {
       "slug": "hypertensive-choroidopathy",
       "title": "Hypertensive Choroidopathy",
       "description": "Hypertensive Choroidopathy",
+      images: [
+  {
+    id: "hypertensive-choroidopathy-elschnig-siegrist",
+    src: "/images/retina/chapter-6/hypertensive-choroidopathy-elschnig-siegrist.png",
+    alt: "Elschnig spots and Siegrist streaks in hypertensive choroidopathy",
+  },
+],
       "pages": [
         {
           "type": "note",
           "label": "Choroidal lesions",
-          "text": "## Choroidal lesions associated with hypertension\n\n| Lesion | Mechanism / site | Appearance |\n|---|---|---|\n| **Amalric triangles** | Occlusion of the posterior ciliary arteries | Wedge-shaped infarctions |\n| **Siegrist streaks** | Arteriolar occlusion with fibrinoid necrosis | Linear hyperpigmentation corresponding to the meridional distribution of choroidal arteries |\n| **Elschnig spots** | Choriocapillaris occlusion | Lobular tan patches; hyperpigmented spots with a hypopigmented rim |\n\n## Clinical setting\n\nHypertensive choroidopathy usually occurs after an abrupt hypertensive crisis, particularly in younger patients. It may be secondary to preeclampsia, eclampsia, pheochromocytoma, or renal hypertension.\n\nHypertensive choroidopathy may present with focal or extensive, bilateral pigment epithelial detachments (PEDs).\n\nAcute elevation of blood pressure causes choriocapillaris nonperfusion and fibrinoid necrosis of choroidal arterioles. These lesions gradually produce retinal pigment epithelium (RPE) changes and pigmentation. The textbook reserves the terms **Elschnig pearls** and **Siegrist streaks** for the pigmentary stage (see Chapter 9).",
+          "text": "## Choroidal lesions associated with hypertension\n\n| Lesion | Mechanism / site | Appearance |\n|---|---|---|\n| **Amalric triangles** | Occlusion of the posterior ciliary arteries | Wedge-shaped infarctions |\n| **Siegrist streaks** | Arteriolar occlusion with fibrinoid necrosis | Linear hyperpigmentation corresponding to the meridional distribution of choroidal arteries |\n| **Elschnig spots** | Choriocapillaris occlusion | Lobular tan patches; hyperpigmented spots with a hypopigmented rim |\n\n[[image:hypertensive-choroidopathy-elschnig-siegrist]]\n\n## Clinical setting\n\nHypertensive choroidopathy usually occurs after an abrupt hypertensive crisis, particularly in younger patients. It may be secondary to preeclampsia, eclampsia, pheochromocytoma, or renal hypertension.\n\nHypertensive choroidopathy may present with focal or extensive, bilateral pigment epithelial detachments (PEDs).\n\nAcute elevation of blood pressure causes choriocapillaris nonperfusion and fibrinoid necrosis of choroidal arterioles. These lesions gradually produce retinal pigment epithelium (RPE) changes and pigmentation. The textbook reserves the terms **Elschnig pearls** and **Siegrist streaks** for the pigmentary stage (see Chapter 9).",
           "id": "retina_6_6"
         },
         {
@@ -135,11 +149,18 @@ export const cardiovascularRetina: Note = {
       "slug": "branch-retinal-vein-occlusion",
       "title": "Branch Retinal Vein Occlusion (BRVO)",
       "description": "Branch Retinal Vein Occlusion (BRVO)",
+      images: [
+  {
+    id: "branch-retinal-vein-occlusion",
+    src: "/images/retina/chapter-6/branch-retinal-vein-occlusion.png",
+    alt: "Branch retinal vein occlusion",
+  },
+],
       "pages": [
         {
           "type": "note",
           "label": "Clinical features and prognosis",
-          "text": "If BRVO occurs away from an arteriovenous crossing, other causes such as uveitis and infection should be excluded.\n\nBRVO most commonly occurs in the **superotemporal quadrant**.\n\n## Prognosis\n\nIn acute BRVO, prognosis is mainly related to macular involvement, particularly foveal involvement.\n\nIn chronic BRVO, prognosis depends on:\n\n- Macular ischemia\n- Lipid deposits in the fovea\n- Macular pigmentary changes\n- Subretinal fibrosis\n- Cystoid macular edema (CME)\n- Epiretinal membrane (ERM)\n- Tractional retinal detachment (TRD)\n- Rhegmatogenous retinal detachment (RRD)\n\nApproximately 36% of patients with RVO and extensive ischemia develop neovascularization. Without treatment, 60–90% of these patients will develop vitreous hemorrhage.",
+          "text": "If BRVO occurs away from an arteriovenous crossing, other causes such as uveitis and infection should be excluded.\n\nBRVO most commonly occurs in the **superotemporal quadrant**.\n\n[[image:branch-retinal-vein-occlusion]]\n\n## Prognosis\n\nIn acute BRVO, prognosis is mainly related to macular involvement, particularly foveal involvement.\n\nIn chronic BRVO, prognosis depends on:\n\n- Macular ischemia\n- Lipid deposits in the fovea\n- Macular pigmentary changes\n- Subretinal fibrosis\n- Cystoid macular edema (CME)\n- Epiretinal membrane (ERM)\n- Tractional retinal detachment (TRD)\n- Rhegmatogenous retinal detachment (RRD)\n\nApproximately 36% of patients with RVO and extensive ischemia develop neovascularization. Without treatment, 60–90% of these patients will develop vitreous hemorrhage.",
           "id": "retina_6_14"
         },
         {
@@ -219,6 +240,13 @@ export const cardiovascularRetina: Note = {
       "slug": "ocular-ischemic-syndrome",
       "title": "Ocular Ischemic Syndrome (OIS)",
       "description": "Ocular Ischemic Syndrome (OIS)",
+      images: [
+  {
+    id: "ocular-ischemic-syndrome",
+    src: "/images/retina/chapter-6/ocular-ischemic-syndrome.png",
+    alt: "Ocular ischemic syndrome",
+  },
+],
       "pages": [
         {
           "type": "note",
@@ -229,7 +257,7 @@ export const cardiovascularRetina: Note = {
         {
           "type": "note",
           "label": "Anterior- and posterior-segment findings",
-          "text": "## Anterior-segment findings\n\n- Approximately one-fifth of patients (20%) have an anterior chamber reaction.\n- Two-thirds of patients have NVI; however, only 50% of those patients have elevated IOP. Because ocular perfusion is reduced, aqueous humor production may also decrease.\n\n## Posterior-segment findings\n\n- Arteriolar narrowing\n- Venous dilatation without tortuosity\n- Deep retinal hemorrhages\n- Microaneurysms\n- Neovascularization\n\n## Methods to differentiate OIS from CRVO\n\n- **Ophthalmodynamometry:** Measurement of central retinal artery pressure.\n- **Globe compression during examination:** Observation of arterial collapse.\n- **IOP measurement:** Hypotony may be present in OIS.",
+          "text": "## Anterior-segment findings\n\n- Approximately one-fifth of patients (20%) have an anterior chamber reaction.\n- Two-thirds of patients have NVI; however, only 50% of those patients have elevated IOP. Because ocular perfusion is reduced, aqueous humor production may also decrease.\n\n## Posterior-segment findings\n\n- Arteriolar narrowing\n- Venous dilatation without tortuosity\n- Deep retinal hemorrhages\n- Microaneurysms\n- Neovascularization\n\n[[image:ocular-ischemic-syndrome]]\n\n## Methods to differentiate OIS from CRVO\n\n- **Ophthalmodynamometry:** Measurement of central retinal artery pressure.\n- **Globe compression during examination:** Observation of arterial collapse.\n- **IOP measurement:** Hypotony may be present in OIS.",
           "id": "retina_6_24"
         },
                 {
@@ -339,6 +367,13 @@ export const cardiovascularRetina: Note = {
       "slug": "branch-retinal-artery-occlusion",
       "title": "Branch Retinal Artery Occlusion (BRAO)",
       "description": "Branch Retinal Artery Occlusion (BRAO)",
+      images: [
+  {
+    id: "retinal-emboli",
+    src: "/images/retina/chapter-6/retinal-emboli.png",
+    alt: "Retinal emboli",
+  },
+],
       "pages": [
         {
           "type": "note",
@@ -349,7 +384,7 @@ export const cardiovascularRetina: Note = {
         {
           "type": "note",
           "label": "Retinal emboli and work-up",
-          "text": "## Types of retinal emboli\n\n| Type | Usual source / association |\n|---|---|\n| **Cholesterol (Hollenhorst plaque)** | Carotid artery |\n| **Platelet–fibrin** | Large-vessel atherosclerosis |\n| **Calcific** | Cardiac valves |\n| **Other** | Myxoma; fat emboli (long-bone fractures); septic emboli (endocarditis); talc |\n\nMigraine may rarely be associated with BRAO in individuals younger than 40 years.\n\n## Work-up\n\nUrgent evaluation of the brain and cardiac valves is required.",
+          "text": "## Types of retinal emboli\n\n| Type | Usual source / association |\n|---|---|\n| **Cholesterol (Hollenhorst plaque)** | Carotid artery |\n| **Platelet–fibrin** | Large-vessel atherosclerosis |\n| **Calcific** | Cardiac valves |\n| **Other** | Myxoma; fat emboli (long-bone fractures); septic emboli (endocarditis); talc |\n\n[[image:retinal-emboli]]\n\nMigraine may rarely be associated with BRAO in individuals younger than 40 years.\n\n## Work-up\n\nUrgent evaluation of the brain and cardiac valves is required.",
           "id": "retina_6_36"
         }
       ]
@@ -358,11 +393,18 @@ export const cardiovascularRetina: Note = {
       "slug": "central-retinal-artery-occlusion",
       "title": "Central Retinal Artery Occlusion (CRAO)",
       "description": "Central Retinal Artery Occlusion (CRAO)",
+      images: [
+  {
+    id: "crao-perfused-cilioretinal-artery",
+    src: "/images/retina/chapter-6/crao-perfused-cilioretinal-artery.png",
+    alt: "CRAO with a perfused cilioretinal artery",
+  },
+],
       "pages": [
         {
           "type": "note",
           "label": "Clinical findings and prognosis",
-          "text": "Approximately two-thirds of patients have visual acuity around counting fingers.\n\nOCT may identify CRAO through **intracellular edema**, even before characteristic fundus findings such as a cherry-red spot become apparent.\n\n## Visual prognosis\n\n- 66% of patients have visual acuity worse than 20/400.\n- 18% of patients have visual acuity of 20/40 or better; these patients predominantly have a patent cilioretinal artery.\n\nThe source notes that **NLP in a patient with CRVO** indicates that the perfusion abnormality is not limited to the retinal circulation. Two important differential diagnoses are:\n\n1. Choroidal artery occlusion due to complete or partial ophthalmic artery occlusion.\n2. Simultaneous cilioretinal artery occlusion.",
+          "text": "Approximately two-thirds of patients have visual acuity around counting fingers.\n\nOCT may identify CRAO through **intracellular edema**, even before characteristic fundus findings such as a cherry-red spot become apparent.\n\n## Visual prognosis\n\n- 66% of patients have visual acuity worse than 20/400.\n- 18% of patients have visual acuity of 20/40 or better; these patients predominantly have a patent cilioretinal artery.\n\n[[image:crao-perfused-cilioretinal-artery]]\n\nThe source notes that **NLP in a patient with CRVO** indicates that the perfusion abnormality is not limited to the retinal circulation. Two important differential diagnoses are:\n\n1. Choroidal artery occlusion due to complete or partial ophthalmic artery occlusion.\n2. Simultaneous cilioretinal artery occlusion.",
           "id": "retina_6_37"
         },
         {
@@ -449,11 +491,18 @@ export const cardiovascularRetina: Note = {
       "slug": "pamm",
       "title": "Paracentral Acute Middle Maculopathy (PAMM)",
       "description": "Paracentral Acute Middle Maculopathy (PAMM)",
+      images: [
+  {
+    id: "pamm-vs-cotton-wool-spots",
+    src: "/images/retina/chapter-6/pamm-vs-cotton-wool-spots.png",
+    alt: "Comparison of PAMM and cotton-wool spots",
+  },
+],
       "pages": [
         {
           "type": "note",
           "label": "Definition and differentiation from CWS",
-          "text": "## Definition\n\nPAMM represents ischemia of the **middle retina** secondary to deep capillary plexus (DCP) ischemia, producing changes in the inner nuclear layer (INL).\n\n## Symptoms\n\n- Decreased visual acuity\n- Paracentral scotoma\n\n## Clinical distinction from CWS\n\nCompared with CWSs, PAMM lesions are:\n\n- More sharply delineated\n- More matte, grayish-white, and less opaque\n- Deeper in the retina\n\n## Work-up\n\nEvaluate cardiovascular risk factors and consider sickle cell anemia.",
+          "text": "## Definition\n\nPAMM represents ischemia of the **middle retina** secondary to deep capillary plexus (DCP) ischemia, producing changes in the inner nuclear layer (INL).\n\n## Symptoms\n\n- Decreased visual acuity\n- Paracentral scotoma\n\n## Clinical distinction from CWS\n\nCompared with CWSs, PAMM lesions are:\n\n- More sharply delineated\n- More matte, grayish-white, and less opaque\n- Deeper in the retina\n\n[[image:pamm-vs-cotton-wool-spots]]\n\n## Work-up\n\nEvaluate cardiovascular risk factors and consider sickle cell anemia.",
           "id": "retina_6_45"
         }
       ]
@@ -462,11 +511,18 @@ export const cardiovascularRetina: Note = {
       "slug": "retinal-arterial-macroaneurysms",
       "title": "Retinal Arterial Macroaneurysms",
       "description": "Retinal Arterial Macroaneurysms",
+      images: [
+  {
+    id: "retinal-arterial-macroaneurysm",
+    src: "/images/retina/chapter-6/retinal-arterial-macroaneurysm.png",
+    alt: "Retinal arterial macroaneurysm",
+  },
+],
       "pages": [
         {
           "type": "note",
           "label": "Definition, associations, and complications",
-          "text": "## Definition\n\nA retinal arterial macroaneurysm is an acquired ectasia involving one of the first three branches of a retinal artery.\n\nMacroaneurysms are usually multiple and may develop at sites of previous vascular occlusion. Only **10%** of cases are bilateral. Approximately **two-thirds** of affected patients have systemic hypertension; therefore, blood pressure should be measured in every patient.\n\nThe probability of involvement of the fellow eye in each of the following conditions is approximately 10%:\n\n- RRD\n- Macular hole\n- Retinal arterial macroaneurysm\n\n## Complications\n\n- Embolic arterial occlusion\n- Thrombotic arterial occlusion (white infarction)\n- Retinal hemorrhage\n- Telangiectasia\n- Capillary remodeling\n- Retinal edema\n- Exudative maculopathy",
+          "text": "## Definition\n\nA retinal arterial macroaneurysm is an acquired ectasia involving one of the first three branches of a retinal artery.\n\nMacroaneurysms are usually multiple and may develop at sites of previous vascular occlusion. Only **10%** of cases are bilateral. Approximately **two-thirds** of affected patients have systemic hypertension; Therefore, blood pressure should be measured in every patient.\n\n[[image:retinal-arterial-macroaneurysm]]\n\nThe probability of involvement of the fellow eye in each of the following conditions is approximately 10%:\n\n- RRD\n- Macular hole\n- Retinal arterial macroaneurysm\n\n## Complications\n\n- Embolic arterial occlusion\n- Thrombotic arterial occlusion (white infarction)\n- Retinal hemorrhage\n- Telangiectasia\n- Capillary remodeling\n- Retinal edema\n- Exudative maculopathy",
           "id": "retina_6_46"
         },
         {
