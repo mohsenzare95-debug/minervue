@@ -156,15 +156,16 @@ img {
   }
 
   .desktop-header-inner {
-    max-width: 1200px;
-    height: 100%;
-    margin: 0 auto;
-    padding: 0 32px;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0 32px;
 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
 
   .desktop-logo {
     display: flex;
@@ -332,7 +333,7 @@ img {
   max-width: none;
   min-width: 0;
 }
-
+}
   
 
 /* =========================
@@ -515,7 +516,71 @@ img {
   margin-right: 9px;
   color: #a9d0ca;
 }
+
+/* =========================
+   HOME HERO - MOBILE
+========================= */
+
+@media (max-width: 767.98px) {
+
+  .desktop-home {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+  }
+
+  .home-hero {
+    padding: 28px 22px;
+    border-radius: 16px;
+  }
+
+  .home-hero-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+  }
+
+  .home-hero h1 {
+    font-size: 29px;
+    letter-spacing: -0.7px;
+    margin-bottom: 14px;
+  }
+
+  .home-hero-description {
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+
+  .home-hero-features {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-hero-feature {
+    gap: 12px;
+  }
+
+  .home-hero-feature h3 {
+    font-size: 14px;
+    margin-bottom: 6px;
+  }
+
+  .home-hero-feature p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .home-hero-footer {
+    flex-wrap: wrap;
+    gap: 10px 18px;
+    margin-top: 28px;
+    padding-top: 18px;
+    font-size: 11px;
+  }
 }
+
 /* =================================
    NOTES TABLE OF CONTENTS
 ================================= */
@@ -785,83 +850,105 @@ img {
 ========================= */
 
 .stats-page {
+  display: flex;
+  flex-direction: column;
+
   width: 100%;
   max-width: none;
+
   margin: 0;
-  gap: 28px;
+
+  gap: 24px;
 }
 
 .stats-page-title {
   margin: 12px 0 4px;
+
   text-align: center;
+
   font-size: 28px;
   font-weight: 700;
+
   letter-spacing: -0.5px;
+
   color: #12444b;
 }
 
-.stats-top-row {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
+/* MAIN GRID */
+
+.stats-main-grid {
+  display: grid;
+
+  grid-template-columns: minmax(0, 1fr);
+
+  gap: 20px;
+
   width: 100%;
   min-width: 0;
+
+  align-items: start;
 }
 
-.stats-overview,
 .stats-distribution,
 .stats-activity {
   width: 100%;
   min-width: 0;
 }
 
-.stats-section-title {
-  margin: 0 0 12px;
-  font-size: 17px;
-  font-weight: 700;
-  color: #12444b;
-}
+
+/* DESKTOP */
 
 @media (min-width: 768px) {
+
   .stats-page {
     max-width: 1100px;
     margin: 0 auto;
-    gap: 28px;
+    gap: 26px;
   }
 
   .stats-page-title {
     text-align: left;
     margin: 0 0 4px;
+
     font-size: 30px;
   }
 
-  .stats-top-row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  .stats-main-grid {
+    grid-template-columns:
+      minmax(0, 1.05fr)
+      minmax(0, 0.95fr);
+
     gap: 24px;
-    align-items: stretch;
+
+    align-items: start;
   }
 
-  .stats-overview,
-  .stats-distribution {
+  .stats-distribution,
+  .stats-activity {
     min-width: 0;
   }
 
-  .stats-overview .stats-section-title {
-    margin-bottom: 12px;
-  }
-
-  .stats-activity {
-    width: 100%;
-  }
 }
 
-@media (max-width: 520px) {
-  .stats-summary-bottom {
-    grid-template-columns: minmax(0, 1fr) !important;
-  }
-}
 
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .stats-page {
+    gap: 20px;
+  }
+
+  .stats-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .stats-page-title {
+    font-size: 26px;
+  }
+
+}
 
 
 /* =================================
@@ -1584,51 +1671,51 @@ img {
   }
 
 
+/* =================================
+   DECK DISTRIBUTION LAYOUT
+================================= */
+
 .deck-distribution-layout {
   width: 100%;
+
   display: flex;
+  flex-direction: column;
+
   align-items: center;
-  gap: 20px;
+
+  gap: 12px;
 }
 
 .deck-pie {
-  flex: 1;
+  width: 100%;
   min-width: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.deck-pie svg {
+  display: block;
+
+  width: 100%;
+  max-width: 380px;
+
+  height: auto;
+
+  overflow: visible;
 }
 
 .deck-distribution-side {
-  width: 210px;
-  flex-shrink: 0;
+  width: 100%;
+  max-width: 480px;
+
+  min-width: 0;
 }
-
-@media (max-width: 767px) {
-  .deck-distribution-layout {
-    flex-direction: column;
-  }
-
-  .deck-pie {
-    width: 100%;
-  }
-
-  .deck-distribution-side {
-    width: 100%;
-  }
 
   .deck-distribution-side .legend {
     grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
-}
-
-.stats-top-row-full {
-  display: block !important;
-  width: 100%;
-}
-
-.stats-top-row-full .stats-distribution {
-  width: 100%;
-  max-width: none;
-  grid-column: 1 / -1;
-}
 
 /* =================================
    NOTE INLINE IMAGE
@@ -2262,8 +2349,8 @@ img {
    RETINA CARD - MOBILE DESCRIPTION
 ========================================= */
 
-@media (max-width: 767px) {
-  .note-intro-card .paper {
+@media (max-width: 767.98px) {
+    .note-intro-card .paper {
     flex-direction: column !important;
     align-items: stretch !important;
   }
@@ -2323,5 +2410,309 @@ img {
     color: #687675;
     font-size: 12px;
     line-height: 1.7;
+  }
+}
+
+/* =========================================
+   RETINA CARD - TABLET LAYOUT
+   768px - 1099px
+========================================= */
+
+@media (min-width: 768px) and (max-width: 1099px) {
+
+  /* Main paper */
+  .note-intro-card .paper {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+
+    padding: 26px 30px !important;
+
+    transform: none !important;
+  }
+
+  /* Image + title row */
+  .note-intro-card .left {
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 24px;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    padding: 0 0 22px !important;
+  }
+
+  /* Image */
+  .note-intro-card .note-intro-image {
+    flex: 0 0 132px;
+
+    width: 132px !important;
+    height: 132px !important;
+
+    margin: 0 !important;
+
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .note-intro-card .note-intro-image img {
+    display: block;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    object-fit: cover;
+  }
+
+  /* Divider */
+  .note-intro-card .divider {
+    display: none !important;
+  }
+
+  /* Title */
+  .note-intro-card .title {
+    flex: 1;
+    min-width: 0;
+
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: 46px !important;
+    font-weight: 500 !important;
+
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+
+    text-align: left !important;
+
+    color: #12444b;
+  }
+
+  /* Description - always visible */
+  .note-intro-card .right {
+    display: block !important;
+
+    width: 100% !important;
+    min-width: 0 !important;
+
+    flex: none !important;
+
+    padding: 0 !important;
+  }
+
+  .note-intro-card .description {
+    display: block !important;
+
+    width: 100% !important;
+    margin: 0 !important;
+
+    font-size: 13px;
+    line-height: 1.75;
+    color: #596968;
+  }
+
+  .note-intro-card .note-description-detailed {
+    display: block !important;
+  }
+
+  .note-intro-card .note-intro-lead {
+    margin: 0 0 12px;
+
+    color: #263f40;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.55;
+  }
+
+  .note-intro-card .note-intro-audience {
+    margin: 0 0 20px;
+  }
+
+  /* Features */
+  .note-intro-card .note-intro-features {
+    display: flex !important;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .note-intro-card .note-intro-feature {
+    min-width: 0;
+    padding-top: 12px;
+    border-top: 1px solid #e4ecea;
+  }
+
+  .note-intro-card .note-intro-feature h3 {
+    margin: 0 0 6px;
+
+    color: #12444b;
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.45;
+  }
+
+  .note-intro-card .note-intro-feature p {
+    margin: 0;
+
+    color: #687675;
+    font-size: 12px;
+    line-height: 1.7;
+  }
+}
+
+/* =========================
+   HOME FOOTER
+========================= */
+
+.home-footer {
+  width: 100%;
+  margin-top: 64px;
+
+  background: #f8faf9;
+  border-top: 1px solid #e5eceb;
+  color: #12444b;
+}
+
+.home-footer-main {
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+
+  padding: 38px 28px 30px;
+}
+
+.home-footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.home-footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  color: #12444b;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+}
+
+.home-footer-logo-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+
+  background: #12444b;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.home-footer-brand p {
+  max-width: 380px;
+  margin: 0;
+
+  color: #708281;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.home-footer-socials {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.home-footer-social-link {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #12444b;
+  background: white;
+  border: 1px solid #e2eae8;
+  border-radius: 12px;
+
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.home-footer-social-link:hover {
+  background: #eaf2f0;
+  transform: translateY(-2px);
+}
+
+.home-footer-bottom {
+  padding: 18px 28px 22px;
+  border-top: 1px solid #e5eceb;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  color: #879694;
+  font-size: 11px;
+}
+
+/* MOBILE */
+
+@media (max-width: 767.98px) {
+  .home-footer {
+    margin-top: 42px;
+  }
+
+  .home-footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+
+    padding: 30px 20px 24px;
+  }
+
+  .home-footer-logo {
+    font-size: 20px;
+  }
+
+  .home-footer-brand p {
+    font-size: 12px;
+  }
+
+  .home-footer-socials {
+    gap: 12px;
+  }
+
+  .home-footer-social-link {
+    width: 40px;
+    height: 40px;
+  }
+
+  .home-footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    padding: 16px 20px 112px;
+    font-size: 10px;
   }
 }

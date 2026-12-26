@@ -6,9 +6,9 @@ import { usePathname } from "next/navigation";
 import {
   Copy,
   BarChart3,
-  Settings,
   NotebookTabs,
   ListChecks,
+  Home as HomeIcon,
 } from "lucide-react";
 
 const CONTAINER_WIDTH = 480;
@@ -22,10 +22,15 @@ export default function Navbar() {
       href: "/stats",
       icon: BarChart3,
     },
+   {
+  name: "Decks",
+  href: "/deck",
+  icon: Copy,
+},
     {
-      name: "Decks",
+      name: "Home",
       href: "/",
-      icon: Copy,
+      icon: HomeIcon,
     },
     {
       name: "Notes",
@@ -37,17 +42,25 @@ export default function Navbar() {
       href: "/question-bank",
       icon: ListChecks,
     },
-    {
-      name: "Settings",
-      href: "/settings",
-      icon: Settings,
-    },
   ];
 
-  const isTabActive = (href: string) =>
-    pathname === href ||
-    (href === "/" && pathname.startsWith("/deck")) ||
-    (href === "/notes" && pathname.startsWith("/notes"));
+  const desktopTabs = [
+    tabs[0],
+    tabs[1],
+    tabs[3],
+    tabs[4],
+    tabs[2],
+  ];
+
+  const isTabActive = (name: string, href: string) => {
+    if (name === "Home") return pathname === "/";
+    if (name === "Decks") return pathname.startsWith("/deck");
+    if (name === "Stats") return pathname === "/stats";
+    if (name === "Notes") return pathname.startsWith("/notes");
+    if (name === "Tests") return pathname.startsWith("/question-bank");
+
+    return pathname === href;
+  };
 
   const desktopHeader = (
     <header className="desktop-header">
@@ -58,13 +71,13 @@ export default function Navbar() {
         </Link>
 
         <nav className="desktop-nav">
-          {tabs.map((tab) => {
+          {desktopTabs.map((tab) => {
             const Icon = tab.icon;
-            const active = isTabActive(tab.href);
+            const active = isTabActive(tab.name, tab.href);
 
             return (
               <Link
-                key={tab.href}
+                key={tab.name}
                 href={tab.href}
                 className={`desktop-nav-link ${active ? "active" : ""}`}
               >
@@ -85,18 +98,22 @@ export default function Navbar() {
       <div className="mobile-bottom-navbar" style={styles.wrapper}>
         {tabs.map((tab) => {
           const Icon = tab.icon;
-
-          const isActive = isTabActive(tab.href);
+          const isActive = isTabActive(tab.name, tab.href);
 
           return (
-            <Link key={tab.href} href={tab.href} style={styles.link}>
+            <Link
+              key={tab.name}
+              href={tab.href}
+              style={styles.link}
+            >
               <div style={styles.item}>
-                {/* ICON (no size change at all) */}
                 <div style={styles.iconWrap}>
-                  <Icon size={26} color={isActive ? "#000" : "#999"} />
+                  <Icon
+                    size={26}
+                    color={isActive ? "#000" : "#999"}
+                  />
                 </div>
 
-                {/* LABEL (fixed height → no shift) */}
                 <div
                   style={{
                     ...styles.label,
@@ -106,13 +123,14 @@ export default function Navbar() {
                   {tab.name}
                 </div>
 
-                {/* INDICATOR (absolute, no layout effect) */}
                 <div
                   style={{
                     ...styles.indicator,
                     opacity: isActive ? 1 : 0,
                     transform:
-                      "translateX(-50%) scale(" + (isActive ? 1 : 0.7) + ")",
+                      "translateX(-50%) scale(" +
+                      (isActive ? 1 : 0.7) +
+                      ")",
                   }}
                 />
               </div>
@@ -127,32 +145,20 @@ export default function Navbar() {
 const styles = {
   wrapper: {
     position: "fixed" as const,
-
     left: "50%",
     transform: "translateX(-50%)",
-
     bottom: 16,
-
     width: "calc(100% - 32px)",
     maxWidth: CONTAINER_WIDTH - 32,
-
     height: 72,
-
     display: "flex",
-
     padding: "0 12px",
-
     zIndex: 1000,
-
     background: "rgba(255,255,255,0.75)",
-
     backdropFilter: "blur(20px) saturate(180%)",
     WebkitBackdropFilter: "blur(20px) saturate(180%)",
-
     border: "1px solid rgba(255,255,255,0.4)",
-
     borderRadius: 24,
-
     boxShadow:
       "0 8px 30px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.6)",
   },
@@ -168,9 +174,7 @@ const styles = {
     flexDirection: "column" as const,
     alignItems: "center" as const,
     justifyContent: "center" as const,
-
     position: "relative" as const,
-
     minWidth: 0,
     flexShrink: 0,
   },

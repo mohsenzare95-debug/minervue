@@ -1,8 +1,7 @@
-
 "use client";
 
-import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
+import { Mail, Globe, Send } from "lucide-react";
 
 import DeckList from "@/features/decks/components/DeckList";
 import NoteList from "@/features/notes/components/NoteList";
@@ -12,42 +11,12 @@ import { decks } from "@/data/decks";
 import { useDeckProgress } from "@/features/decks/hooks/useDeckProgress";
 
 export default function Home() {
-  const router = useRouter();
   const { getDeckProgress } = useDeckProgress();
-
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(min-width: 768px)");
-
-    const handleViewportChange = () => {
-      if (mediaQuery.matches) {
-        setIsDesktop(true);
-      } else {
-        setIsDesktop(false);
-        router.replace("/deck");
-      }
-    };
-
-    handleViewportChange();
-
-    mediaQuery.addEventListener("change", handleViewportChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleViewportChange);
-    };
-  }, [router]);
-
-  if (!isDesktop) return null;
 
   return (
     <div className="desktop-home">
-
-      {/* HERO SECTION */}
-
       <section className="home-hero">
         <div className="home-hero-content">
-
           <span className="home-hero-eyebrow">
             OPHTHALMOLOGY LEARNING PLATFORM
           </span>
@@ -63,7 +32,6 @@ export default function Home() {
           </p>
 
           <div className="home-hero-features">
-
             <div className="home-hero-feature">
               <span className="home-hero-feature-number">01</span>
               <div>
@@ -96,46 +64,87 @@ export default function Home() {
                 </p>
               </div>
             </div>
-
           </div>
 
           <div className="home-hero-footer">
             <span className="home-hero-free">
               Currently free to access
             </span>
-
             <span className="home-hero-signup">
               Email registration required
             </span>
           </div>
-
         </div>
       </section>
-
-      {/* INTERACTIVE NOTES - FIRST */}
 
       <section className="home-section home-notes-section">
         <h2 className="home-section-title">Interactive Notes</h2>
         <NoteList />
       </section>
 
-      {/* FLASHCARD DECKS - SECOND */}
-
       <section className="home-section home-decks-section">
         <h2 className="home-section-title">Flashcard Decks</h2>
-        <DeckList
-          decks={decks}
-          getDeckProgress={getDeckProgress}
-        />
+        <DeckList decks={decks} getDeckProgress={getDeckProgress} />
       </section>
-
-      {/* MCQS - THIRD */}
 
       <section className="home-section home-mcqs-section">
         <h2 className="home-section-title">MCQs</h2>
         <QuestionBankList />
       </section>
 
+      {/* HOME FOOTER */}
+      <footer className="home-footer">
+        <div className="home-footer-main">
+          <div className="home-footer-brand">
+            <Link href="/" className="home-footer-logo">
+              <span className="home-footer-logo-mark">V</span>
+              <span>VisoSage</span>
+            </Link>
+
+            <p>
+              A growing learning platform for ophthalmology residents
+              and specialists.
+            </p>
+          </div>
+
+          <div className="home-footer-socials">
+            <a
+              href="mailto:mohsenzare95@gmail.com"
+              aria-label="Email"
+              className="home-footer-social-link"
+            >
+              <Mail size={19} />
+            </a>
+
+            <a
+              href="https://instagram.com/iceburgins"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram"
+              className="home-footer-social-link"
+            >
+<Globe size={19} />            </a>
+
+            <a
+              href="https://t.me/iceburgins"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Telegram"
+              className="home-footer-social-link"
+            >
+              <Send size={19} />
+            </a>
+          </div>
+        </div>
+
+        <div className="home-footer-bottom">
+          <span>
+            © {new Date().getFullYear()} VisoSage. All rights reserved.
+          </span>
+
+          <span>Ophthalmology Learning Platform</span>
+        </div>
+      </footer>
     </div>
   );
 }

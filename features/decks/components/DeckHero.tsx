@@ -1,4 +1,4 @@
-//features\decks\components\DeckHero.tsx
+
 import {
   Flame,
   Target,
@@ -37,12 +37,12 @@ export default function DeckHero({
         {/* HEADER */}
         <div style={styles.header}>
           <div style={styles.avatar}>
-  <img
-    src="/avatars/default-avatar.png"
-    alt="avatar"
-    style={styles.avatarImg}
-  />
-</div>
+            <img
+              src="/avatars/default-avatar.png"
+              alt="avatar"
+              style={styles.avatarImg}
+            />
+          </div>
 
           <div style={styles.userInfo}>
             <div style={styles.greeting}>
@@ -55,7 +55,6 @@ export default function DeckHero({
           </div>
 
           <div style={styles.levelSide}>
-            
             <div style={styles.headerProgress}>
               <div
                 style={{
@@ -70,7 +69,7 @@ export default function DeckHero({
                   left: `${markerPosition}%`,
                 }}
               >
-              {score ?? 0} XP
+                {score ?? 0} XP
               </div>
 
               <div
@@ -79,9 +78,10 @@ export default function DeckHero({
                   left: `${markerPosition}%`,
                 }}
               />
+
               <div style={styles.nextLevel}>
-  Level {(scoreLevel ?? 1) + 1}
-</div>
+                Level {(scoreLevel ?? 1) + 1}
+              </div>
             </div>
           </div>
         </div>
@@ -134,8 +134,8 @@ const styles: any = {
   },
 
   statsCard: {
-    background: "#fff",
-    border: "1px solid #eee",
+    background: "#12444b",
+    border: "1px solid #12444b",
     borderRadius: 16,
     overflow: "hidden",
   },
@@ -150,12 +150,20 @@ const styles: any = {
     width: 42,
     height: 42,
     borderRadius: "50%",
-    background: "#f5f5f5",
+    background: "#dce9e8",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     fontSize: 20,
     flexShrink: 0,
+    overflow: "hidden",
+  },
+
+  avatarImg: {
+    width: "100%",
+    height: "100%",
+    objectFit: "cover",
+    borderRadius: "50%",
   },
 
   userInfo: {
@@ -164,47 +172,45 @@ const styles: any = {
 
   greeting: {
     fontSize: 11,
-    color: "#999",
+    color: "#b8cecc",
     fontWeight: 500,
   },
 
   userName: {
     fontSize: 16,
     fontWeight: 700,
-    color: "#222",
+    color: "#ffffff",
   },
 
   levelSide: {
-  flex: 1,
-  marginLeft: 20,
-  paddingRight: 50,
-  paddingTop: 11
-},
+    flex: 1,
+    marginLeft: 20,
+    paddingRight: 50,
+    paddingTop: 11,
+  },
 
   nextLevel: {
-  position: "absolute",
-  left: "calc(100% + 10px)",
-  top: "50%",
-  transform: "translateY(-50%)",
-
-  fontSize: 12,
-  fontWeight: 600,
-  color: "#666",
-
-  whiteSpace: "nowrap",
-},
+    position: "absolute",
+    left: "calc(100% + 10px)",
+    top: "50%",
+    transform: "translateY(-50%)",
+    fontSize: 12,
+    fontWeight: 600,
+    color: "#dce9e8",
+    whiteSpace: "nowrap",
+  },
 
   headerProgress: {
     position: "relative",
     width: "100%",
     height: 8,
-    background: "#1e4d559c",
+    background: "rgba(220,233,232,0.28)",
     borderRadius: 999,
   },
 
   horizontalDivider: {
     height: 1,
-    background: "#1e4d559c",
+    background: "rgba(220,233,232,0.25)",
   },
 
   kpiRow: {
@@ -223,26 +229,26 @@ const styles: any = {
   },
 
   icon: {
-    color: "#222",
+    color: "#dce9e8",
     marginBottom: 2,
   },
 
   statLabel: {
     fontSize: 11,
     fontWeight: 500,
-    color: "#555",
+    color: "#b8cecc",
   },
 
   statValue: {
     fontSize: 22,
     fontWeight: 700,
-    color: "#222",
+    color: "#ffffff",
     lineHeight: 1,
   },
 
   divider: {
     width: 1,
-    background: "#1e4d559c",
+    background: "rgba(220,233,232,0.25)",
     marginTop: 6,
     marginBottom: 6,
   },
@@ -252,7 +258,7 @@ const styles: any = {
     left: 0,
     top: 0,
     height: "100%",
-    background: "#12444bdf",
+    background: "#dce9e8",
     borderRadius: 999,
     transition: "width 0.3s ease",
   },
@@ -263,7 +269,7 @@ const styles: any = {
     transform: "translateX(-50%)",
     fontSize: 11,
     fontWeight: 600,
-    color: "#111",
+    color: "#ffffff",
     whiteSpace: "nowrap",
   },
 
@@ -274,8 +280,8 @@ const styles: any = {
     width: 12,
     height: 12,
     borderRadius: "50%",
-    background: "#12444bdf",
-    border: "2px solid white",
-    boxShadow: "0 0 0 1px #ddd",
+    background: "#ffffff",
+    border: "2px solid #12444b",
+    boxShadow: "0 0 0 1px rgba(220,233,232,0.5)",
   },
 };

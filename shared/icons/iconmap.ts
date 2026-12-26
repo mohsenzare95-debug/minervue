@@ -9,6 +9,8 @@ import {
   NotebookPen,
   ListChecks,
   TextCursorInput,
+  Soup,
+  Swords,
 } from "lucide-react";
 
 export const iconMap = {
@@ -18,6 +20,8 @@ export const iconMap = {
   SIREN: Siren,
   DUMBBELL: Dumbbell,
   DOT: Dot,
+  NOODLE: Soup,
+  BATTLE: Swords,
 
   NOTE: NotebookPen,
   QUIZ: ListChecks,

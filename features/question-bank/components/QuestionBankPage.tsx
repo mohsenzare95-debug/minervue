@@ -1,16 +1,143 @@
 
-//question-bank\components\QuestionBankPage.tsx
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import type { CSSProperties } from "react";
+import { useRouter } from "next/navigation";
+
 import MarkdownText from "@/features/notes/components/reader/MarkdownText";
 import type { Question } from "@/shared/types/question";
+import { questionBanks } from "@/data/question-bank/index";
+
 import { useAuthSession } from "@/features/auth/hooks/useAuthSession";
 import { SignInForm } from "@/features/auth/components/SignInForm";
 import { SignUpForm } from "@/features/auth/components/SignUpForm";
 
 const LONG_OPTION_WORD_LIMIT = 8;
 const FREE_QUESTION_COUNT = 2;
+
+/* =================================
+   SHARED IN-MEMORY PROGRESS
+================================= */
+
+type QuestionBankProgress = {
+  answersByChapter: Record<string, Record<number, number>>;
+  currentQuestionByChapter: Record<string, number>;
+};
+
+const initialProgress: QuestionBankProgress = {
+  answersByChapter: {},
+  currentQuestionByChapter: {},
+};
+
+let progressState: QuestionBankProgress = initialProgress;
+
+const progressListeners = new Set<() => void>();
+
+function subscribeToProgress(listener: () => void) {
+  progressListeners.add(listener);
+
+  return () => {
+    progressListeners.delete(listener);
+  };
+}
+
+function getProgressSnapshot() {
+  return progressState;
+}
+
+function getServerProgressSnapshot() {
+  return initialProgress;
+}
+
+function notifyProgressListeners() {
+  progressListeners.forEach((listener) => listener());
+}
+
+function saveQuestionAnswer(
+  slug: string,
+  questionIndex: number,
+  answerIndex: number
+) {
+  const chapterAnswers =
+    progressState.answersByChapter[slug] ?? {};
+
+  if (chapterAnswers[questionIndex] === answerIndex) {
+    return;
+  }
+
+  progressState = {
+    ...progressState,
+    answersByChapter: {
+      ...progressState.answersByChapter,
+      [slug]: {
+        ...chapterAnswers,
+        [questionIndex]: answerIndex,
+      },
+    },
+  };
+
+  notifyProgressListeners();
+}
+
+function saveCurrentQuestion(
+  slug: string,
+  questionIndex: number
+) {
+  if (
+    progressState.currentQuestionByChapter[slug] === questionIndex
+  ) {
+    return;
+  }
+
+  progressState = {
+    ...progressState,
+    currentQuestionByChapter: {
+      ...progressState.currentQuestionByChapter,
+      [slug]: questionIndex,
+    },
+  };
+
+  notifyProgressListeners();
+}
+
+/* =================================
+   CHAPTER TITLES
+================================= */
+
+const chapterTitles: Record<string, string> = {
+  "retina-anatomy": "Retina Anatomy",
+  "retina-trauma": "Trauma",
+  "retina-rd": "Retinal Detachment",
+};
+
+const chapterNavigationTitles: Record<string, string> = {
+  "retina-anatomy": "Anatomy",
+  "retina-trauma": "Trauma",
+  "retina-rd": "Retinal Detachment",
+};
+
+/* Build chapter list directly from question data */
+
+const chapterNavigationItems = Object.entries(questionBanks).map(
+  ([chapterSlug, chapterQuestions], index) => ({
+    slug: chapterSlug,
+
+    title:
+      chapterNavigationTitles[chapterSlug] ??
+      chapterSlug
+        .split("-")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" "),
+
+    count: chapterQuestions.length,
+    number: index + 1,
+  })
+);
+
+/* =================================
+   MAIN COMPONENT
+================================= */
 
 export default function QuestionBankPage({
   slug,
@@ -19,41 +146,114 @@ export default function QuestionBankPage({
   slug: string;
   questions: Question[];
 }) {
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
+  const router = useRouter();
+
   const [showLogin, setShowLogin] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
 
+  // Mobile chapter menu
+  const [mobileChaptersOpen, setMobileChaptersOpen] = useState(false);
+
   const { user, loading } = useAuthSession();
+
+  /* Subscribe to shared progress */
+
+  const progress = useSyncExternalStore(
+    subscribeToProgress,
+    getProgressSnapshot,
+    getServerProgressSnapshot
+  );
+
+  /* Restore this chapter's progress */
+
+  const answers = progress.answersByChapter[slug] ?? {};
+
+  const currentIndex = Math.min(
+    Math.max(
+      progress.currentQuestionByChapter[slug] ?? 0,
+      0
+    ),
+    Math.max(questions.length - 1, 0)
+  );
 
   const question = questions[currentIndex];
 
+  const chapterTitle =
+    chapterTitles[slug] ??
+    slug
+      .split("-")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
+
   const isLocked =
     !loading && !user && currentIndex >= FREE_QUESTION_COUNT;
+
+  const selected = answers[currentIndex] ?? null;
+  const answered = selected !== null;
 
   const hasLongOption = question.options.some(
     (option) =>
       option.trim().split(/\s+/).length > LONG_OPTION_WORD_LIMIT
   );
 
-  const answered = selected !== null;
-
-  const isCorrect =
-    answered && selected === question.correctAnswer;
+  /* =================================
+     QUESTION ACTIONS
+  ================================= */
 
   const handleSelect = (index: number) => {
     if (answered || isLocked) return;
-    setSelected(index);
+
+    saveQuestionAnswer(slug, currentIndex, index);
+  };
+
+  const handleGoToQuestion = (index: number) => {
+    if (index < 0 || index >= questions.length) return;
+
+    saveCurrentQuestion(slug, index);
+  };
+
+  const handlePrevious = () => {
+    handleGoToQuestion(currentIndex - 1);
   };
 
   const handleNext = () => {
-    if (currentIndex >= questions.length - 1 || isLocked) {
-      return;
-    }
+  if (!isLastQuestion) {
+    handleGoToQuestion(currentIndex + 1);
+    return;
+  }
 
-    setCurrentIndex((prev) => prev + 1);
-    setSelected(null);
+  if (nextChapter) {
+    router.push(`/question-bank/${nextChapter.slug}`);
+  }
+};
+
+  /* =================================
+     CHAPTER NAVIGATION
+  ================================= */
+
+  const currentChapterIndex = chapterNavigationItems.findIndex(
+  (chapter) => chapter.slug === slug
+);
+
+const nextChapter = chapterNavigationItems[currentChapterIndex + 1];
+
+const isLastQuestion = currentIndex === questions.length - 1;
+
+  const handleGoToChapter = (chapterSlug: string) => {
+    setMobileChaptersOpen(false);
+
+    if (chapterSlug === slug) return;
+
+    router.push(`/question-bank/${chapterSlug}`);
   };
+
+  const toggleMobileChapters = () => {
+    setMobileChaptersOpen((previous) => !previous);
+  };
+
+  /* =================================
+     AUTH ACTIONS
+  ================================= */
 
   const openLogin = () => {
     setShowSignup(false);
@@ -67,33 +267,293 @@ export default function QuestionBankPage({
 
   return (
     <main
-  style={styles.page}
-  onCopy={(e) => e.preventDefault()}
-  onCut={(e) => e.preventDefault()}
-  onContextMenu={(e) => e.preventDefault()}
->
-  <div
-    style={{
-      ...styles.content,
-      filter: isLocked ? "blur(5px)" : "none",
-      pointerEvents: isLocked ? "none" : "auto",
-      userSelect: "none",
-      WebkitUserSelect: "none",
-      WebkitTouchCallout: "none",
-    }}
-    aria-hidden={isLocked}
-  >
-        <div style={styles.header}>
-          <div style={styles.title}>
-            {slug.charAt(0).toUpperCase() + slug.slice(1)}
+      style={styles.page}
+      onCopy={(e) => e.preventDefault()}
+      onCut={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
+    >
+      <div
+        className="questionBankLayout"
+        style={{
+          ...styles.content,
+          filter: isLocked ? "blur(5px)" : "none",
+          pointerEvents: isLocked ? "none" : "auto",
+          userSelect: "none",
+          WebkitUserSelect: "none",
+          WebkitTouchCallout: "none",
+        }}
+        aria-hidden={isLocked}
+      >
+        {/* CHAPTER HEADER */}
+
+        <div
+          className="questionBankHeader"
+          style={styles.header}
+        >
+          <div style={styles.headerTop}>
+            <button
+              type="button"
+              className="mobileChapterToggle"
+              onClick={toggleMobileChapters}
+              aria-expanded={mobileChaptersOpen}
+              aria-controls="mobileChapterMenu"
+            >
+              <span style={styles.title}>{chapterTitle}</span>
+
+              <span
+                className={`mobileChapterArrow ${
+                  mobileChaptersOpen ? "open" : ""
+                }`}
+              >
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6 9L12 15L18 9"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            </button>
+
+            <div style={styles.counter}>
+              Question {currentIndex + 1} of {questions.length}
+            </div>
           </div>
 
-          <div style={styles.counter}>
-            Question {currentIndex + 1} of {questions.length}
+          {/* MOBILE CHAPTER MENU */}
+
+          <div
+            id="mobileChapterMenu"
+            className={`mobileChapterMenu ${
+              mobileChaptersOpen ? "open" : ""
+            }`}
+          >
+            <div className="mobileChapterMenuInner">
+              <div className="mobileChapterMenuHeading">
+                <span>Retina Chapters</span>
+                <span className="mobileChapterMenuHint">
+                  Select a chapter
+                </span>
+              </div>
+
+              <div className="mobileChapterMenuList">
+                {chapterNavigationItems.map((chapter) => {
+                  const isCurrentChapter = chapter.slug === slug;
+
+                  return (
+                    <button
+                      key={chapter.slug}
+                      type="button"
+                      className={`mobileChapterMenuItem ${
+                        isCurrentChapter ? "active" : ""
+                      }`}
+                      onClick={() => handleGoToChapter(chapter.slug)}
+                      aria-current={
+                        isCurrentChapter ? "page" : undefined
+                      }
+                    >
+                      <span className="mobileChapterMenuLabel">
+                        <span className="mobileChapterMenuNumber">
+                          {chapter.number}.
+                        </span>
+
+                        <span>{chapter.title}</span>
+
+                        <span className="mobileChapterMenuCount">
+                          {chapter.count} questions
+                        </span>
+                      </span>
+
+                      {isCurrentChapter && (
+                        <span className="mobileChapterMenuCheck">
+                          ✓
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+
+          <div style={styles.progressTrack}>
+            <div
+              style={{
+                ...styles.progressFill,
+                width: `${
+                  ((currentIndex + 1) / questions.length) * 100
+                }%`,
+              }}
+            />
           </div>
         </div>
 
-        <section style={styles.card}>
+        {/* RIGHT SIDEBAR */}
+
+        <aside className="questionBankSidebar">
+
+          {/* QUESTION NAVIGATOR */}
+
+          <section
+            className="questionBankNavigator"
+            style={styles.navigator}
+          >
+            <div style={styles.navigatorHeader}>
+              <div style={styles.navigatorTitle}>
+                Question Navigator
+              </div>
+
+              <div style={styles.navigatorSummary}>
+                {Object.keys(answers).length} / {questions.length} answered
+              </div>
+            </div>
+
+            <div
+              className="questionGrid"
+              style={styles.questionGrid}
+            >
+              {questions.map((item, index) => {
+                const hasAnswer = answers[index] !== undefined;
+
+                const correct =
+                  hasAnswer &&
+                  answers[index] === item.correctAnswer;
+
+                const isCurrent = currentIndex === index;
+
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handleGoToQuestion(index)}
+                    aria-label={`Go to question ${index + 1}`}
+                    aria-current={isCurrent ? "step" : undefined}
+                    style={{
+                      ...styles.questionNumber,
+                      ...(hasAnswer
+                        ? correct
+                          ? styles.numberCorrect
+                          : styles.numberWrong
+                        : styles.numberUnanswered),
+                      ...(isCurrent ? styles.numberCurrent : {}),
+                    }}
+                  >
+                    {index + 1}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div
+              className="questionLegend"
+              style={styles.legend}
+            >
+              <div style={styles.legendItem}>
+                <span
+                  style={{
+                    ...styles.legendDot,
+                    background: "#12444b",
+                  }}
+                />
+                Current
+              </div>
+
+              <div style={styles.legendItem}>
+                <span
+                  style={{
+                    ...styles.legendDot,
+                    background: "#d8eee1",
+                  }}
+                />
+                Correct
+              </div>
+
+              <div style={styles.legendItem}>
+                <span
+                  style={{
+                    ...styles.legendDot,
+                    background: "#f0dada",
+                  }}
+                />
+                Incorrect
+              </div>
+
+              <div style={styles.legendItem}>
+                <span
+                  style={{
+                    ...styles.legendDot,
+                    background: "#fff",
+                    border: "1px solid #ccc",
+                  }}
+                />
+                Unanswered
+              </div>
+            </div>
+          </section>
+
+          {/* DESKTOP CHAPTER NAVIGATION */}
+
+          <section className="questionBankChapters">
+            <div className="questionBankChaptersHeading">
+              Retina
+            </div>
+
+            <div className="questionBankChaptersList">
+              {chapterNavigationItems.map((chapter) => {
+                const isCurrentChapter = chapter.slug === slug;
+
+                return (
+                  <button
+                    key={chapter.slug}
+                    type="button"
+                    className={`questionBankChapterButton ${
+                      isCurrentChapter ? "active" : ""
+                    }`}
+                    onClick={() => handleGoToChapter(chapter.slug)}
+                    aria-current={
+                      isCurrentChapter ? "page" : undefined
+                    }
+                  >
+                    <span className="questionBankChapterLabel">
+                      <span className="questionBankChapterNumber">
+                        {chapter.number}.
+                      </span>
+
+                      <span>{chapter.title}</span>
+
+                      <span className="questionBankChapterCount">
+                        ({chapter.count})
+                      </span>
+                    </span>
+
+                    {isCurrentChapter && (
+                      <span className="questionBankChapterIndicator">
+                        <span className="questionBankChapterIndicatorArrow">
+                          ›
+                        </span>
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        </aside>
+
+        {/* QUESTION CARD */}
+
+        <section
+          className="questionBankCard"
+          style={styles.card}
+        >
           <div style={styles.topic}>{question.topic}</div>
 
           <MarkdownText style={styles.question}>
@@ -109,6 +569,8 @@ export default function QuestionBankPage({
             />
           )}
 
+          {/* OPTIONS */}
+
           <div
             style={{
               ...styles.options,
@@ -118,6 +580,7 @@ export default function QuestionBankPage({
             {question.options.map((option, index) => {
               const isSelected = selected === index;
               const isCorrectAnswer = index === question.correctAnswer;
+
               const isWrong =
                 answered && isSelected && !isCorrectAnswer;
 
@@ -164,6 +627,8 @@ export default function QuestionBankPage({
             })}
           </div>
 
+          {/* EXPLANATION */}
+
           {answered && (
             <div style={styles.explanation}>
               <div style={styles.explanationLine} />
@@ -178,27 +643,45 @@ export default function QuestionBankPage({
             </div>
           )}
 
-          {answered && (
-            <div style={styles.nextWrapper}>
-              <button
-                type="button"
-                onClick={handleNext}
-                disabled={currentIndex >= questions.length - 1}
-                style={{
-                  ...styles.nextButton,
-                  ...(currentIndex >= questions.length - 1
-                    ? styles.nextDisabled
-                    : {}),
-                }}
-              >
-                {currentIndex >= questions.length - 1
-                  ? "End of Question Bank"
-                  : "Next Question →"}
-              </button>
-            </div>
-          )}
+          {/* PREVIOUS / NEXT */}
+
+          <div style={styles.navigationButtons}>
+            <button
+              type="button"
+              onClick={handlePrevious}
+              disabled={currentIndex === 0}
+              style={{
+                ...styles.previousButton,
+                ...(currentIndex === 0
+                  ? styles.navigationDisabled
+                  : {}),
+              }}
+            >
+              ← Previous
+            </button>
+
+            <button
+  type="button"
+  onClick={handleNext}
+  disabled={isLastQuestion && !nextChapter}
+  style={{
+    ...styles.nextButton,
+    ...(isLastQuestion && !nextChapter
+      ? styles.navigationDisabled
+      : {}),
+  }}
+>
+  {isLastQuestion
+    ? nextChapter
+      ? "Next Chapter →"
+      : "End of Question Bank"
+    : "Next Question →"}
+</button>
+          </div>
         </section>
       </div>
+
+      {/* SIGN-IN GATE */}
 
       {isLocked && (
         <div style={styles.gateOverlay}>
@@ -248,11 +731,358 @@ export default function QuestionBankPage({
           onSwitchToSignin={openLogin}
         />
       )}
+
+      {/* RESPONSIVE LAYOUT */}
+
+      <style jsx>{`
+        .questionBankSidebar {
+          display: contents;
+        }
+
+        .questionBankChapters {
+          display: none;
+        }
+
+        /* MOBILE CHAPTER TOGGLE */
+
+        .mobileChapterToggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          padding: 0;
+          border: none;
+          background: transparent;
+          color: inherit;
+          cursor: pointer;
+          text-align: left;
+          -webkit-tap-highlight-color: transparent;
+        }
+
+        .mobileChapterArrow {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          width: 27px;
+          height: 27px;
+          flex-shrink: 0;
+          border-radius: 7px;
+          background: #e8f0ef;
+          color: #12444b;
+          transition:
+            transform 0.2s ease,
+            background 0.2s ease;
+        }
+
+        .mobileChapterArrow.open {
+          transform: rotate(180deg);
+          background: #dce9e8;
+        }
+
+        /* MOBILE CHAPTER MENU */
+
+        .mobileChapterMenu {
+          display: grid;
+          grid-template-rows: 0fr;
+          opacity: 0;
+          margin-top: 0;
+          transition:
+            grid-template-rows 0.25s ease,
+            opacity 0.2s ease,
+            margin-top 0.25s ease;
+        }
+
+        .mobileChapterMenu.open {
+          grid-template-rows: 1fr;
+          opacity: 1;
+          margin-top: 14px;
+        }
+
+        .mobileChapterMenuInner {
+          min-height: 0;
+          overflow: hidden;
+          border: 1px solid transparent;
+          border-radius: 9px;
+          background: #f7faf9;
+          transition: border-color 0.2s ease;
+        }
+
+        .mobileChapterMenu.open .mobileChapterMenuInner {
+          border-color: #dce9e8;
+        }
+
+        .mobileChapterMenuHeading {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          padding: 13px 14px 11px;
+          color: #12444b;
+          font-size: 12px;
+          font-weight: 750;
+          border-bottom: 1px solid #e8efee;
+        }
+
+        .mobileChapterMenuHint {
+          color: #849391;
+          font-size: 10px;
+          font-weight: 500;
+        }
+
+        .mobileChapterMenuList {
+          display: flex;
+          flex-direction: column;
+          padding: 5px;
+        }
+
+        .mobileChapterMenuItem {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+          width: 100%;
+          min-height: 43px;
+          padding: 9px 10px;
+          border: none;
+          border-radius: 7px;
+          background: transparent;
+          color: #526565;
+          text-align: left;
+          font-size: 13px;
+          font-weight: 500;
+          cursor: pointer;
+          transition:
+            background 0.15s ease,
+            color 0.15s ease;
+        }
+
+        .mobileChapterMenuItem.active {
+          background: #e5efed;
+          color: #12444b;
+          font-weight: 750;
+        }
+
+        .mobileChapterMenuLabel {
+          display: flex;
+          align-items: baseline;
+          gap: 8px;
+          min-width: 0;
+        }
+
+        .mobileChapterMenuNumber {
+          flex-shrink: 0;
+          color: #829594;
+          font-size: 11px;
+          font-weight: 600;
+        }
+
+        .mobileChapterMenuCount {
+          flex-shrink: 0;
+          margin-left: 2px;
+          color: #899393;
+          font-size: 10px;
+          font-weight: 500;
+        }
+
+        .mobileChapterMenuCheck {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: 21px;
+          height: 21px;
+          flex-shrink: 0;
+          border-radius: 6px;
+          background: #d1e3df;
+          color: #12444b;
+          font-size: 12px;
+          font-weight: 800;
+        }
+
+        /* DESKTOP */
+
+        @media (min-width: 768px) {
+          .questionBankLayout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 250px;
+            grid-template-areas:
+              "header sidebar"
+              "card sidebar";
+            align-items: start;
+            column-gap: 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+          }
+
+          .questionBankHeader {
+            grid-area: header;
+            min-width: 0;
+          }
+
+          .mobileChapterToggle {
+            cursor: default;
+          }
+
+          .mobileChapterArrow {
+            display: none;
+          }
+
+          .mobileChapterMenu {
+            display: none;
+          }
+
+          .questionBankSidebar {
+            grid-area: sidebar;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            position: sticky;
+            top: 100px;
+            align-self: start;
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+            min-width: 0;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(18, 68, 75, 0.25) transparent;
+          }
+
+          .questionBankSidebar::-webkit-scrollbar {
+            width: 5px;
+          }
+
+          .questionBankSidebar::-webkit-scrollbar-thumb {
+            background: rgba(18, 68, 75, 0.22);
+            border-radius: 10px;
+          }
+
+          .questionBankNavigator {
+            margin-bottom: 0 !important;
+            padding: 18px 14px !important;
+          }
+
+          .questionBankNavigator :global(.questionGrid) {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 9px !important;
+          }
+
+          .questionBankNavigator :global(.questionLegend) {
+            flex-direction: column;
+            gap: 10px;
+          }
+
+          .questionBankChapters {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 17px 14px 14px;
+            background: #fff;
+            border: 1px solid #e5e9e8;
+            border-radius: 8px;
+          }
+
+          .questionBankChaptersHeading {
+            margin: 0 0 12px;
+            padding: 0 8px 11px;
+            border-bottom: 1px solid #edf1f0;
+            color: #12444b;
+            font-size: 15px;
+            font-weight: 750;
+          }
+
+          .questionBankChaptersList {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+          }
+
+          .questionBankChapterButton {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            width: 100%;
+            min-height: 40px;
+            padding: 8px 9px;
+            border: none;
+            border-radius: 7px;
+            background: transparent;
+            color: #526565;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 500;
+            line-height: 1.5;
+            cursor: pointer;
+            transition:
+              background 0.15s ease,
+              color 0.15s ease;
+          }
+
+          .questionBankChapterButton:hover {
+            background: #f2f6f5;
+            color: #12444b;
+          }
+
+          .questionBankChapterButton.active {
+            background: #eaf2f1;
+            color: #12444b;
+            font-weight: 750;
+          }
+
+          .questionBankChapterLabel {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            min-width: 0;
+          }
+
+          .questionBankChapterNumber {
+            flex-shrink: 0;
+            color: #829594;
+            font-size: 11px;
+            font-weight: 600;
+          }
+
+          .questionBankChapterCount {
+            flex-shrink: 0;
+            color: #899393;
+            font-size: 11px;
+            font-weight: 500;
+          }
+
+          .questionBankChapterButton.active .questionBankChapterCount {
+            color: #68817e;
+          }
+
+          .questionBankChapterIndicator {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            border-radius: 5px;
+            background: #dce9e8;
+          }
+
+          .questionBankChapterIndicatorArrow {
+            color: #12444b;
+            font-size: 19px;
+            line-height: 1;
+          }
+
+          .questionBankCard {
+            grid-area: card;
+            min-width: 0;
+          }
+        }
+      `}</style>
     </main>
   );
 }
 
-const styles: Record<string, React.CSSProperties> = {
+/* =================================
+   STYLES
+================================= */
+
+const styles: Record<string, CSSProperties> = {
   page: {
     width: "100%",
     boxSizing: "border-box",
@@ -268,6 +1098,14 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: 18,
   },
 
+  headerTop: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 12,
+    flexWrap: "wrap",
+  },
+
   title: {
     fontSize: 22,
     fontWeight: 600,
@@ -275,15 +1113,125 @@ const styles: Record<string, React.CSSProperties> = {
   },
 
   counter: {
-    marginTop: 4,
     fontSize: 12,
     color: "#777",
+  },
+
+  progressTrack: {
+    width: "100%",
+    height: 5,
+    background: "#e7e7e7",
+    borderRadius: 999,
+    overflow: "hidden",
+    marginTop: 12,
+  },
+
+  progressFill: {
+    height: "100%",
+    background: "#12444b",
+    borderRadius: 999,
+    transition: "width .2s ease",
+  },
+
+  navigator: {
+    width: "100%",
+    boxSizing: "border-box",
+    padding: "16px 18px",
+    marginBottom: 18,
+    background: "#fff",
+    border: "1px solid #e5e9e8",
+    borderRadius: 8,
+  },
+
+  navigatorHeader: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 10,
+    marginBottom: 14,
+  },
+
+  navigatorTitle: {
+    fontSize: 13,
+    fontWeight: 700,
+    color: "#12444b",
+  },
+
+  navigatorSummary: {
+    fontSize: 11,
+    color: "#777",
+  },
+
+  questionGrid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(8, minmax(0, 1fr))",
+    gap: 8,
+  },
+
+  questionNumber: {
+    width: "100%",
+    aspectRatio: "1 / 1",
+    minWidth: 0,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 7,
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
+    transition: "all .15s ease",
+  },
+
+  numberUnanswered: {
+    background: "#fff",
+    color: "#555",
+    border: "1px solid #d5dada",
+  },
+
+  numberCorrect: {
+    background: "#d8eee1",
+    color: "#24613b",
+    border: "1px solid #b9ddc7",
+  },
+
+  numberWrong: {
+    background: "#f0dada",
+    color: "#963d3d",
+    border: "1px solid #e6bebe",
+  },
+
+  numberCurrent: {
+    outline: "2px solid #12444b",
+    outlineOffset: 2,
+    fontWeight: 800,
+  },
+
+  legend: {
+    display: "flex",
+    flexWrap: "wrap",
+    gap: "10px 18px",
+    marginTop: 14,
+  },
+
+  legendItem: {
+    display: "flex",
+    alignItems: "center",
+    gap: 6,
+    fontSize: 10,
+    color: "#777",
+  },
+
+  legendDot: {
+    width: 9,
+    height: 9,
+    borderRadius: 3,
+    boxSizing: "border-box",
   },
 
   card: {
     width: "100%",
     boxSizing: "border-box",
-    padding: "24px 20px 30px",
+    padding: "24px 20px 24px",
     background: "#dce9e8",
     borderRadius: 8,
     color: "#222",
@@ -314,7 +1262,9 @@ const styles: Record<string, React.CSSProperties> = {
     maxWidth: 360,
     height: "auto",
     margin: "0 auto 22px",
+    border: "8px solid #151515",
     borderRadius: 8,
+    boxSizing: "border-box",
   },
 
   options: {
@@ -347,8 +1297,7 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.5,
     textAlign: "left",
     overflow: "hidden",
-    transition:
-      "background .18s ease, border .18s ease, color .18s ease, box-shadow .18s ease",
+    transition: "all .18s ease",
   },
 
   selected: {
@@ -442,10 +1391,23 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.7,
   },
 
-  nextWrapper: {
+  navigationButtons: {
     display: "flex",
-    justifyContent: "flex-end",
-    marginTop: 22,
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: 12,
+    marginTop: 24,
+  },
+
+  previousButton: {
+    border: "1px solid #12444b",
+    borderRadius: 8,
+    padding: "10px 16px",
+    background: "transparent",
+    color: "#12444b",
+    fontSize: 13,
+    fontWeight: 600,
+    cursor: "pointer",
   },
 
   nextButton: {
@@ -457,11 +1419,10 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: 13,
     fontWeight: 600,
     cursor: "pointer",
-    transition: "background .18s ease, opacity .18s ease",
   },
 
-  nextDisabled: {
-    opacity: 0.45,
+  navigationDisabled: {
+    opacity: 0.35,
     cursor: "default",
   },
 

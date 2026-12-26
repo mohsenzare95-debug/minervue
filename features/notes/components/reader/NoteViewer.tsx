@@ -163,7 +163,19 @@ useEffect(() => {
 
 const isFirstSection = currentSectionIndex === 0;
 const isLastSection = currentSectionIndex === note.sections.length - 1;
+const currentChapterIndex = chapters.findIndex(
+  (chapter) => chapter.key === chapterSlug
+);
 
+const nextChapter =
+  currentChapterIndex >= 0
+    ? chapters[currentChapterIndex + 1]
+    : undefined;
+
+const nextChapterFirstSection = nextChapter?.sections[0];
+
+const isAtEndOfVolume =
+  isLastSection && !nextChapterFirstSection;
 
 // Create a unique identifier for each content page
 const getPageAccessKey = (pageId: string) =>
@@ -225,9 +237,19 @@ const isLocked =
   lockedPages.length > 0;
 
   const goNext = () => {
-  if (isLastSection) return;
+  if (isLastSection) {
+    if (!nextChapterFirstSection || !nextChapter) return;
+
+    router.push(
+      `/notes/${volumeSlug}/${nextChapter.key}/${nextChapterFirstSection.slug}`
+    );
+
+    return;
+  }
 
   const nextSection = note.sections[currentSectionIndex + 1];
+
+  if (!nextSection) return;
 
   router.push(
     `/notes/${volumeSlug}/${chapterSlug}/${nextSection.slug}`
@@ -545,23 +567,32 @@ const isLocked =
       </button>
 
       <button
-        type="button"
-        onClick={goNext}
-        disabled={isLastSection}
-        style={{
-          ...styles.sectionButton,
-          opacity: isLastSection ? 0.25 : 1,
-          cursor: isLastSection ? "default" : "pointer",
-        }}
-        aria-label="Next section"
-      >
-        <span style={styles.sectionButtonText}>
-          {isLastSection
-            ? "Next"
-            : note.sections[currentSectionIndex + 1].title}
-        </span>
-        <span style={styles.sectionArrow}>→</span>
-      </button>
+  type="button"
+  onClick={goNext}
+  disabled={isAtEndOfVolume}
+  style={{
+    ...styles.sectionButton,
+    opacity: isAtEndOfVolume ? 0.25 : 1,
+    cursor: isAtEndOfVolume ? "default" : "pointer",
+  }}
+  aria-label={
+    isLastSection
+      ? nextChapterFirstSection
+        ? "Next chapter"
+        : "End of volume"
+      : "Next section"
+  }
+>
+  <span style={styles.sectionButtonText}>
+    {isLastSection
+      ? nextChapterFirstSection
+        ? "Next Chapter"
+        : "End of Volume"
+      : note.sections[currentSectionIndex + 1].title}
+  </span>
+
+  <span style={styles.sectionArrow}>→</span>
+</button>
     </div>
 
   </div>
