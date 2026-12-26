@@ -490,12 +490,18 @@ export const cardiovascularRetina: Note = {
     {
       "slug": "pamm",
       "title": "Paracentral Acute Middle Maculopathy (PAMM)",
+      
       "description": "Paracentral Acute Middle Maculopathy (PAMM)",
       images: [
   {
     id: "pamm-vs-cotton-wool-spots",
     src: "/images/retina/chapter-6/pamm-vs-cotton-wool-spots.png",
     alt: "Comparison of PAMM and cotton-wool spots",
+
+    title: "PAMM versus Cotton-Wool Spots",
+
+    caption:
+      "Comparative illustration of paracentral acute middle maculopathy (PAMM) and cotton-wool spots.",
   },
 ],
       "pages": [

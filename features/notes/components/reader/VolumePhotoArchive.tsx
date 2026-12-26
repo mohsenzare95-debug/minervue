@@ -1,10 +1,13 @@
+
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";import type { NoteImage } from "@/shared/types/note";
+import type { NoteImage } from "@/shared/types/note";
+import { NoteImageLightbox } from "./MarkdownText";
 
 export type VolumeArchiveItem = NoteImage & {
   archiveKey: string;
+  chapterKey: string;
   chapterTitle: string;
   sectionTitle: string;
 };
@@ -15,6 +18,12 @@ type Props = {
   onSelectImage: (key: string) => void;
 };
 
+type ChapterGroup = {
+  chapterKey: string;
+  chapterTitle: string;
+  images: VolumeArchiveItem[];
+};
+
 export default function VolumePhotoArchive({
   images,
   selectedImageKey,
@@ -23,172 +32,220 @@ export default function VolumePhotoArchive({
   const [zoomedImage, setZoomedImage] =
     useState<VolumeArchiveItem | null>(null);
 
-    const [isMounted, setIsMounted] = useState(false);
+  const [collapsedChapters, setCollapsedChapters] =
+    useState<Record<string, boolean>>({});
 
-const archiveRef = useRef<HTMLElement | null>(null);
+  const archiveRef = useRef<HTMLElement | null>(null);
 
-const cardRefs = useRef<
-  Record<string, HTMLButtonElement | null>
->({});
+  const cardRefs = useRef<
+    Record<string, HTMLButtonElement | null>
+  >({});
 
-useEffect(() => {
-  setIsMounted(true);
-}, []);
+  // Group images by chapter while preserving their original order
+  const chapterGroups: ChapterGroup[] = [];
 
-// Scroll the archive to the currently selected image
-useEffect(() => {
-  if (!selectedImageKey) return;
+  images.forEach((image) => {
+    let group = chapterGroups.find(
+      (item) => item.chapterKey === image.chapterKey
+    );
 
-  const container = archiveRef.current;
-  const selectedCard = cardRefs.current[selectedImageKey];
+    if (!group) {
+      group = {
+        chapterKey: image.chapterKey,
+        chapterTitle: image.chapterTitle,
+        images: [],
+      };
 
-  if (!container || !selectedCard) return;
+      chapterGroups.push(group);
+    }
 
-  const containerRect = container.getBoundingClientRect();
-  const cardRect = selectedCard.getBoundingClientRect();
-
-  const targetTop =
-    container.scrollTop +
-    cardRect.top -
-    containerRect.top -
-    container.clientHeight / 2 +
-    selectedCard.offsetHeight / 2;
-
-  container.scrollTo({
-    top: Math.max(0, targetTop),
-    behavior: "smooth",
+    group.images.push(image);
   });
-}, [selectedImageKey]);
+
+  // Open the chapter containing the selected image
+  useEffect(() => {
+    if (!selectedImageKey) return;
+
+    const selectedImage = images.find(
+      (image) => image.archiveKey === selectedImageKey
+    );
+
+    if (!selectedImage) return;
+
+    setCollapsedChapters((previous) => {
+      if (!previous[selectedImage.chapterKey]) return previous;
+
+      return {
+        ...previous,
+        [selectedImage.chapterKey]: false,
+      };
+    });
+  }, [selectedImageKey, images]);
+
+  // Scroll to the selected image
+  useEffect(() => {
+    if (!selectedImageKey) return;
+
+    const container = archiveRef.current;
+    const selectedCard = cardRefs.current[selectedImageKey];
+
+    if (!container || !selectedCard) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const cardRect = selectedCard.getBoundingClientRect();
+
+    const targetTop =
+      container.scrollTop +
+      cardRect.top -
+      containerRect.top -
+      container.clientHeight / 2 +
+      selectedCard.offsetHeight / 2;
+
+    container.scrollTo({
+      top: Math.max(0, targetTop),
+      behavior: "smooth",
+    });
+  }, [selectedImageKey, collapsedChapters]);
+
+  const toggleChapter = (chapterKey: string) => {
+    setCollapsedChapters((previous) => ({
+      ...previous,
+      [chapterKey]: !previous[chapterKey],
+    }));
+  };
+
+  const closeLightbox = () => {
+    setZoomedImage(null);
+  };
 
   return (
-<aside
-  ref={archiveRef}
-  className="volume-photo-archive"
->
-      {/* HEADER */}
-
-      <div className="volume-photo-archive-header">
-        <div className="volume-photo-archive-title">
-          Volume Photo Archive
-        </div>
-
-        <div className="volume-photo-archive-count">
-          {images.length}
-        </div>
-      </div>
-
-      {/* IMAGE LIST */}
-
-      {images.length === 0 ? (
-        <div className="volume-photo-archive-empty">
-          No images available in this volume.
-        </div>
-      ) : (
-        <div className="volume-photo-archive-list">
-
-          {images.map((image, index) => (
-            <div
-              className="volume-photo-archive-entry"
-              key={image.archiveKey}
-            >
-
-              {/* CONNECTING HOOK */}
-
-              <span
-                className="volume-photo-archive-hook"
-                aria-hidden="true"
-              />
-
-              {/* IMAGE CARD */}
-
-              <button
-                type="button"
-                ref={(element) => {
-  cardRefs.current[image.archiveKey] = element;
-}}
-                className={`volume-photo-archive-card ${
-                  selectedImageKey === image.archiveKey
-                    ? "selected"
-                    : ""
-                }`}
-                onClick={() => {
-                  onSelectImage(image.archiveKey);
-                  setZoomedImage(image);
-                }}
-                aria-pressed={
-                  selectedImageKey === image.archiveKey
-                }
-              >
-
-                <span className="volume-photo-archive-image-frame">
-                  <img
-                    src={image.src}
-                    alt={image.alt ?? ""}
-                    draggable={false}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </span>
-
-                <span className="volume-photo-archive-section-title">
-                  {image.sectionTitle}
-                </span>
-
-                <span className="volume-photo-archive-chapter-title">
-                  {image.chapterTitle}
-                </span>
-
-              </button>
-
-            </div>
-          ))}
-
-        </div>
-      )}
-
-      {/* IMAGE LIGHTBOX */}
-
-      {zoomedImage && isMounted &&
-  createPortal(
-    <div
-      className="volume-photo-lightbox"
-      onClick={() => setZoomedImage(null)}
-    >
-      <div
-        className="volume-photo-lightbox-dialog"
-        role="dialog"
-        aria-modal="true"
-        aria-label={zoomedImage.sectionTitle}
-        onClick={(event) => event.stopPropagation()}
+    <>
+      <aside
+        ref={archiveRef}
+        className="volume-photo-archive"
       >
-        <div className="volume-photo-lightbox-header">
-          <span>
-            {zoomedImage.sectionTitle}
-          </span>
+        {/* HEADER */}
 
-          <button
-            type="button"
-            className="volume-photo-lightbox-close"
-            onClick={() => setZoomedImage(null)}
-            aria-label="Close image"
-          >
-            ×
-          </button>
+        <div className="volume-photo-archive-header">
+          <div className="volume-photo-archive-title">
+            Volume Figures
+          </div>
+
+          <div className="volume-photo-archive-count">
+            {images.length}
+          </div>
         </div>
 
-        <div className="volume-photo-lightbox-body">
-          <img
-            src={zoomedImage.src}
-            alt={zoomedImage.alt ?? ""}
-            draggable={false}
-          />
-        </div>
-      </div>
-    </div>,
-    document.body
-  )
-}
+        {/* CHAPTER AND IMAGE TIMELINE */}
 
-    </aside>
+        {images.length === 0 ? (
+          <div className="volume-photo-archive-empty">
+            No images available in this volume.
+          </div>
+        ) : (
+          <div className="volume-photo-archive-list">
+            {chapterGroups.map((group) => {
+              const isCollapsed =
+                !!collapsedChapters[group.chapterKey];
+
+              return (
+                <div
+                  className={`volume-photo-archive-chapter-group ${
+                    isCollapsed ? "collapsed" : ""
+                  }`}
+                  key={group.chapterKey}
+                >
+                  {/* CHAPTER HEADING */}
+
+                  <div className="volume-photo-archive-chapter-entry">
+                    <button
+                      type="button"
+                      className="volume-photo-archive-chapter-button"
+                      onClick={() =>
+                        toggleChapter(group.chapterKey)
+                      }
+                      aria-expanded={!isCollapsed}
+                    >
+                      <span className="volume-photo-archive-chapter-name">
+                        {group.chapterTitle}
+                      </span>
+
+                      <span
+                        className={`volume-photo-archive-chapter-chevron ${
+                          isCollapsed ? "" : "open"
+                        }`}
+                      />
+                    </button>
+                  </div>
+
+                  {/* CHAPTER IMAGES */}
+
+                  {!isCollapsed && (
+                    <div className="volume-photo-archive-chapter-images">
+                      {group.images.map((image) => (
+                        <div
+                          className="volume-photo-archive-entry"
+                          key={image.archiveKey}
+                        >
+                          <span
+                            className="volume-photo-archive-hook"
+                            aria-hidden="true"
+                          />
+
+                          <button
+                            type="button"
+                            ref={(element) => {
+                              cardRefs.current[image.archiveKey] =
+                                element;
+                            }}
+                            className={`volume-photo-archive-card ${
+                              selectedImageKey === image.archiveKey
+                                ? "selected"
+                                : ""
+                            }`}
+                            onClick={() => {
+                              onSelectImage(image.archiveKey);
+                              setZoomedImage(image);
+                            }}
+                            aria-pressed={
+                              selectedImageKey === image.archiveKey
+                            }
+                          >
+                            <span className="volume-photo-archive-image-frame">
+                              <img
+                                src={image.src}
+                                alt={image.alt ?? ""}
+                                draggable={false}
+                                loading="lazy"
+                                decoding="async"
+                              />
+                            </span>
+
+                            <span className="volume-photo-archive-section-title">
+                              {image.sectionTitle}
+                            </span>
+
+                            <span className="volume-photo-archive-caption">
+                              {image.caption}
+                            </span>
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </aside>
+
+      {/* THE SAME LIGHTBOX USED BY MARKDOWNTEXT */}
+
+      <NoteImageLightbox
+        image={zoomedImage}
+        onClose={closeLightbox}
+      />
+    </>
   );
 }

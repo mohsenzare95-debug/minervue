@@ -1,5 +1,4 @@
 
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -113,30 +112,27 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DECKS */}
+      {/* INTERACTIVE NOTES - FIRST */}
+
+      <section className="home-section home-notes-section">
+        <h2 className="home-section-title">Interactive Notes</h2>
+        <NoteList />
+      </section>
+
+      {/* FLASHCARD DECKS - SECOND */}
 
       <section className="home-section home-decks-section">
-        <h2 className="home-section-title">Decks</h2>
-
+        <h2 className="home-section-title">Flashcard Decks</h2>
         <DeckList
           decks={decks}
           getDeckProgress={getDeckProgress}
         />
       </section>
 
-      {/* INTERACTIVE NOTES */}
-
-      <section className="home-section home-notes-section">
-        <h2 className="home-section-title">Interactive Notes</h2>
-
-        <NoteList />
-      </section>
-
-      {/* MCQS */}
+      {/* MCQS - THIRD */}
 
       <section className="home-section home-mcqs-section">
         <h2 className="home-section-title">MCQs</h2>
-
         <QuestionBankList />
       </section>
 

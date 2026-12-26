@@ -1,3 +1,4 @@
+//data\notes\retina\anatomy.ts
 import type { Note } from "@/shared/types/note";
 
 // =====================================================
@@ -14,6 +15,16 @@ export const anatomy: Note = {
       slug: "vitreous",
       title: "Vitreous",
       description: "Vitreous anatomy for ophthalmology board review: composition, core and cortex, vitreous base, firm vitreoretinal adhesions and surgical relevance.",
+      images: [
+  {
+     id: "ora-serrata-landmarks",
+    src: "/images/retina/chapter-1/ora-serrata.jpeg",
+     alt: "Anatomical variations and landmarks of the ora serrata",
+    title: "Ora Serrata Landmarks",
+    caption:
+      "Illustration of the vitreous base, its anterior and posterior borders, and the major vitreoretinal attachment sites.",
+  },
+],
       pages: [
         {
           id: "retina_1_1",
@@ -29,6 +40,7 @@ The vitreous is composed of **water, collagen, and hyaluronic acid**. The vitreo
 
 **Vitreous base:** a zone extending from **2 mm anterior** to the ora serrata to **3–4 mm posterior** to it, where the vitreous is firmly attached to the anterior retina and the posterior pars plana. It is important both in the formation of retinal breaks and during vitrectomy.
 
+[[image:ora-serrata-landmarks]]
 [SIREN] The vitreous **cannot be peeled** at the vitreous base during vitrectomy, so a maneuver called **shaving** is performed instead. It should be directed anteriorly, not toward the posterior pole. (Chapter 15)
 
 [SIREN] The **posterior border of the vitreous base** lies between the ora serrata and the equator. This is where **most retinal tears** occur.
@@ -66,6 +78,16 @@ The vitreous is composed of **water, collagen, and hyaluronic acid**. The vitreo
       slug: "vitreous-landmarks",
       title: "Vitreous Landmarks",
       description: "Anterior vitreous landmarks explained: Wieger ligament, patellar fossa, Berger space, Cloquet canal and the area of Martegiani.",
+      images: [
+  {
+    id: "anterior-hyaloid-landmarks",
+    src: "/images/retina/chapter-1/ant-hyaloid-landmarks.jpeg",
+    alt: "Anterior hyaloid and anterior vitreous anatomical landmarks",
+    title: "Anterior Hyaloid Landmarks",
+    caption:
+      "Anatomical illustration of the anterior vitreous, including the Wieger ligament, patellar fossa, Berger space, and Cloquet canal.",
+  },
+],
       pages: [
         {
           id: "retina_1_3",
@@ -79,6 +101,7 @@ The anterior vitreous has several landmarks:
 * **Berger space:** the space between the peripheral posterior lens and the anterior cortical vitreous, bordered by the Wieger ligament.
 
 ---
+[[image:anterior-hyaloid-landmarks]]
 
 **Making sense of these terms**
 
@@ -116,6 +139,16 @@ This matches our surgical experience. It explains why the vitreous does not nece
       slug: "macular-anatomy",
       title: "Macular Anatomy",
       description: "Macular anatomy made simple: anatomic vs histologic definitions, umbo, foveola, fovea, parafovea, perifovea and macular xanthophyll pigments.",
+      images: [
+  {
+    id: "macular-anatomy",
+    src: "/images/retina/chapter-1/macular-anatomy.png",
+    alt: "Anatomical zones of the macula",
+    title: "Macular Anatomical Zones",
+    caption:
+      "Schematic representation of the macular regions, including the umbo, foveola, fovea, parafovea, and perifovea.",
+  },
+],
       pages: [
         {
           id: "retina_1_6",
@@ -128,7 +161,7 @@ The macula has an anatomic and a histologic definition.
 * **Histologic:** the part of the retina with **at least 2 layers of ganglion cells**.
 
 ---
-
+[[image:macular-anatomy]]
 [BRAIN] **Carotenoids** are a family of natural pigments. Their oxygenated forms are called **xanthophylls** (*xanthos* = yellow). **Lutein** and **zeaxanthin** are two xanthophylls found in the inner retinal layers. The body cannot synthesize them; they come from foods such as spinach and egg yolk. They act as **antioxidants** and **short-wavelength light filters**. This is why the fovea appears centrally **hypoautofluorescent** on blue-light FAF.
 
 ---
@@ -205,6 +238,16 @@ The macula has an anatomic and a histologic definition.
       slug: "ora-serrata",
       title: "Ora Serrata Landmarks",
       description: "Ora serrata landmarks: dentate processes, ora bays, meridional folds and complexes, and lesions that predispose to retinal detachment.",
+      images: [
+  {
+    id: "vitreous-base-landmarks",
+    src: "/images/retina/chapter-1/vitreous-base-landmarks.png",
+    alt: "Anatomical landmarks of the vitreous base",
+    title: "Vitreous Base Landmarks",
+    caption:
+      "Illustration of the vitreous base, its anterior and posterior borders, and the major vitreoretinal attachment sites.",
+  },
+],
       pages: [
         {
           id: "retina_1_10",
@@ -221,6 +264,7 @@ The macula has an anatomic and a histologic definition.
 * **Peripheral retinal excavation:** a type of lattice degeneration found at the ora serrata or up to 4 disc diameters posterior to it, usually aligned with a meridional fold.
 
 ---
+[[image:ora-serrata-landmarks]]
 
 [SIREN] **Retinal tears** may occur:
 
@@ -281,6 +325,16 @@ The macula has an anatomic and a histologic definition.
       slug: "photoreceptors",
       title: "Photoreceptors",
       description: "Rod and cone photoreceptors: peak densities, inner and outer segment structure, ellipsoid, myoid and adaptive optics imaging.",
+      images: [
+  {
+    id: "photoreceptor-structure",
+    src: "/images/retina/chapter-1/photoreceptors.png",
+    alt: "Rod and cone photoreceptor structure",
+    title: "Photoreceptor Structure",
+    caption:
+      "Schematic illustration of rod and cone photoreceptors, showing their outer segments, connecting cilia, inner segments, nuclei, and synaptic terminals.",
+  },
+],
       pages: [
         {
           id: "retina_1_14",
@@ -292,6 +346,7 @@ The macula has an anatomic and a histologic definition.
 **Rods:** the highest density (160,000/mm²) is **12°, or 4 mm, from the fovea**. An area of high rod density has also been found in the superior macula.
 
 ---
+[[image:photoreceptor-structure]]
 
 [BRAIN] In a dark room, an object you look at directly is hard to see, but it becomes visible when you look a few degrees to the side. This is because the **foveola has no rods**.
 
@@ -334,6 +389,17 @@ The macula has an anatomic and a histologic definition.
       slug: "bipolar-cells",
       title: "Bipolar Cells",
       description: "Retinal bipolar cells: their place in the visual pathway, cone and rod convergence ratios, and synapses in the OPL and IPL.",
+      images: [
+  {
+    id: "normal-macular-oct",
+    src: "/images/retina/chapter-1/nl-oct.png",
+    alt: "Normal macular OCT scan with annotations of the retinal layers",
+    title: "Normal Macular OCT",
+    caption:
+      "Normal macular OCT showing the anatomical retinal layers, from the internal limiting membrane to the retinal pigment epithelium.",
+  },
+],
+      
       pages: [
         {
           id: "retina_1_17",
@@ -347,7 +413,7 @@ Bipolar cells are the **first-order neurons** of the visual pathway, linking pho
 [DOT] With **rods**, it can reach **1:100**: one bipolar cell synapses with many rods.
 
 ---
-
+[[image:normal-macular-oct]]
 [SIREN] Bipolar cell bodies lie in the **INL**. They synapse with photoreceptors in the **OPL** and with ganglion cells in the **IPL**.`,
         },
       ],
@@ -358,12 +424,23 @@ Bipolar cells are the **first-order neurons** of the visual pathway, linking pho
       slug: "ganglion-cells",
       title: "Ganglion Cells",
       description: "Retinal ganglion cells: integration of bipolar and amacrine signals and projection to the dorsolateral geniculate nucleus.",
+      images: [
+  {
+    id: "visual-pathway",
+    src: "/images/retina/chapter-1/visual-pathway.jpeg",
+    alt: "Visual pathway from retinal ganglion cells to the visual cortex",
+    title: "Visual Pathway",
+    caption:
+      "Schematic overview of the visual pathway, illustrating the projection of retinal ganglion cell axons through the optic nerve, chiasm, and optic tract to the lateral geniculate nucleus and visual cortex.",
+  },
+],
       pages: [
         {
           id: "retina_1_18",
           type: "note",
           label: "Ganglion Cells",
-          text: `Ganglion cells collect signals from **bipolar** and **amacrine** cells, generate a new signal, and send it to the third-order neuron in the **dorsolateral geniculate nucleus**.`,
+          text: `Ganglion cells collect signals from **bipolar** and **amacrine** cells, generate a new signal, and send it to the third-order neuron in the **dorsolateral geniculate nucleus**.
+          [[image:visual-pathway]]`,
         },
       ],
     },
@@ -484,6 +561,16 @@ The boundary between the two systems may vary with topographic location, retinal
       slug: "retinal-pigment-epithelium",
       title: "Retinal Pigment Epithelium",
       description: "Retinal pigment epithelium (RPE): structure, blood-retina barrier, functions, growth factors and diseases linked to choriocapillaris atrophy.",
+      images: [
+  {
+    id: "rpe-structure",
+    src: "/images/retina/chapter-1/rpe.jpeg",
+    alt: "Retinal pigment epithelium anatomy",
+    title: "Retinal Pigment Epithelium",
+    caption:
+      "Illustration of the retinal pigment epithelium and its relationship with the photoreceptors, Bruch membrane, and choriocapillaris.",
+  },
+],
       pages: [
         {
           id: "retina_1_25",
@@ -491,6 +578,8 @@ The boundary between the two systems may vary with topographic location, retinal
           label: "Retinal Pigment Epithelium",
           text: `
 The RPE is a pigmented cell layer derived from the **outer layer of the optic cup**. Its **apex** faces the retina and its **basal surface** faces Bruch membrane.
+
+[[image:rpe-structure]]
 
 [DOT] **Apical** processes surround the photoreceptor outer segments. Near the apex, the lateral surfaces are joined by **zonulae occludentes**, forming the **outer blood-retina barrier (BRB)**.
 

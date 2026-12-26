@@ -1,81 +1,159 @@
-//features\notes\components\NoteList.tsx
-
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { notes } from "@/data/notes";
-import { renderNoteDescription } from "@/shared/icons/renderNoteDescription";
 
 export default function NoteList() {
   return (
     <div style={styles.list}>
-      {Object.entries(notes).map(([volumeKey, volume]) => {
-        // Find the first section of the first chapter
+      {Object.entries(notes).map(([volumeKey, volume], index) => {
         const firstChapter = volume.chapters[0];
         const firstSection = firstChapter?.sections[0];
 
         if (!firstChapter || !firstSection) return null;
 
+        const isFeatured = index === 0;
+
         return (
           <Link
             key={volumeKey}
             href={`/notes/${volumeKey}/${firstChapter.key}/${firstSection.slug}`}
+            className={isFeatured ? "note-intro-card" : ""}
             style={styles.link}
           >
             <div style={styles.card}>
               <div style={styles.backPaper1} />
               <div style={styles.backPaper2} />
 
-              <div style={styles.paper}>
+              {/* MAIN PAPER */}
+              <div className="paper" style={styles.paper}>
                 <div style={styles.clip}>
                   <div style={styles.clipInner} />
                 </div>
 
-                <div style={styles.left}>
-                  <div style={styles.iconWrap}>
+                {/* IMAGE + TITLE */}
+                <div className="left" style={styles.left}>
+                  <div
+                    className={isFeatured ? "note-intro-image" : undefined}
+                    style={styles.iconWrap}
+                  >
                     <Image
                       src={`/notes-icons/${volumeKey}.png`}
                       alt=""
-                      width={86}
-                      height={86}
+                      width={360}
+                      height={360}
                       draggable={false}
                       style={{
                         width: "100%",
                         height: "100%",
                         objectFit: "cover",
-                        borderRadius: "50%",
+                        borderRadius: "inherit",
                       }}
                     />
                   </div>
 
-                  <div style={styles.divider} />
+                  <div className="divider" style={styles.divider} />
 
-                  <div style={styles.title}>
-                    {volume.title}
+                  <div className="title" style={styles.title}>
+                    {isFeatured ? "Retina" : volume.title}
                   </div>
                 </div>
 
-                
-<div style={styles.right}>
-  <div style={styles.description}>
-    <p>
-      A focused review of high-yield and complex topics from the
-      AAO BCSC {volume.title} volume.
-    </p>
+                {/* DESCRIPTION */}
+                <div className="right" style={styles.right}>
+                  <div className="description" style={styles.description}>
+                    {isFeatured ? (
+                      <div className="note-description-detailed">
+                        <p className="note-intro-lead">
+                          A comprehensive learning resource covering all 20
+                          chapters of the AAO BCSC Retina volume.
+                        </p>
 
-    <ul>
-      <li>Concise, interactive topic summaries</li>
-      <li>Fill-in-the-blank exercises for active recall</li>
-      <li>High-yield MCQs with explanations</li>
-      <li>Focused on key concepts for ophthalmology board preparation</li>
-    </ul>
-  </div>
-</div>
-</div>
-</div>
-</Link>
+                        <p className="note-intro-audience">
+                          Designed for ophthalmology residents working to
+                          master new concepts and prepare for board
+                          examinations, practicing ophthalmologists seeking an
+                          efficient way to review essential material, and
+                          educators exploring more engaging teaching methods.
+                        </p>
 
+                        <div className="note-intro-features">
+                          <div className="note-intro-feature">
+                            <h3>
+                              <span className="note-feature-symbol">◎</span>
+                              Annotated Clinical Images
+                            </h3>
+                            <p>
+                              Carefully selected and annotated fundus
+                              photographs, OCT scans, angiography images, and
+                              other imaging modalities, designed to highlight
+                              important diagnostic findings.
+                            </p>
+                          </div>
+
+                          <div className="note-intro-feature">
+                            <h3>
+                              <span className="note-feature-symbol">▤</span>
+                              Comprehensive Conceptual Summaries
+                            </h3>
+                            <p>
+                              Detailed topic reviews, explanations of
+                              challenging concepts, and critical discussion of
+                              inconsistencies, errors, and ambiguities in the
+                              source material.
+                            </p>
+                          </div>
+
+                          <div className="note-intro-feature">
+                            <h3>
+                              <span className="note-feature-symbol">?</span>
+                              Practice Questions
+                            </h3>
+                            <p>
+                              Original questions alongside selected
+                              end-of-chapter BCSC questions, including
+                              BoardVitals-style practice and Etiology Recall
+                              exercises.
+                            </p>
+                          </div>
+
+                          <div className="note-intro-feature">
+                            <h3>
+                              <span className="note-feature-symbol">↻</span>
+                              Interactive Active Recall
+                            </h3>
+                            <p>
+                              Fill-in-the-blank exercises targeting difficult,
+                              high-yield facts and details that are
+                              particularly easy to forget.
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    ) : (
+                      <>
+                        <p>
+                          A focused review of high-yield and complex topics
+                          from the AAO BCSC {volume.title} volume.
+                        </p>
+
+                        <ul>
+                          <li>Concise, interactive topic summaries</li>
+                          <li>Fill-in-the-blank exercises for active recall</li>
+                          <li>High-yield MCQs with explanations</li>
+                          <li>
+                            Focused on key concepts for ophthalmology board
+                            preparation
+                          </li>
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </Link>
         );
       })}
     </div>
@@ -161,7 +239,7 @@ const styles: Record<string, React.CSSProperties> = {
   iconWrap: {
     width: 86,
     height: 86,
-    borderRadius: "50%",
+    borderRadius: 12,
     overflow: "hidden",
     marginBottom: 13,
   },
@@ -170,14 +248,14 @@ const styles: Record<string, React.CSSProperties> = {
     width: 34,
     height: 3,
     borderRadius: 999,
-    background: "#12444b",
+    background: "#dce9e8",
     marginBottom: 11,
   },
 
   title: {
     fontSize: 18,
     fontWeight: 500,
-    color: "#222",
+    color: "#12444b",
     lineHeight: 1.2,
     textAlign: "center",
   },
@@ -193,7 +271,7 @@ const styles: Record<string, React.CSSProperties> = {
     marginLeft: -20,
     fontSize: 13,
     lineHeight: 1.7,
-    color: "#666",
+    color: "#596968",
   },
 
   clip: {

@@ -1,4 +1,4 @@
-//features\notes\components\reader\NoteHeader.tsx
+
 export default function NoteHeader({
   title,
   subtitle,
@@ -8,12 +8,12 @@ export default function NoteHeader({
 }) {
   return (
     <header style={styles.header}>
-      <div style={styles.title}>
-        {title}
-      </div>
-
       <div style={styles.subtitle}>
         {subtitle}
+      </div>
+
+      <div style={styles.title}>
+        {title}
       </div>
     </header>
   );
@@ -27,7 +27,7 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 8,
   },
 
-  title: {
+  subtitle: {
     fontSize: 30,
     fontWeight: 500,
     letterSpacing: "-0.8px",
@@ -35,8 +35,8 @@ const styles: Record<string, React.CSSProperties> = {
     lineHeight: 1.1,
   },
 
-  subtitle: {
-    marginTop: 8,
+  title: {
+    marginTop: 9,
     fontSize: 13,
     color: "#dce9e8",
     fontWeight: 400,

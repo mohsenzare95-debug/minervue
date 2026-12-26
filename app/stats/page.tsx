@@ -1,4 +1,4 @@
-
+//app\stats\page.tsx
 "use client";
 
 import DailyActivityChart from "@/features/stats/components/DailyActivityChart";
@@ -25,14 +25,7 @@ export default function StatsPage() {
     <div className="stats-page">
       <h1 className="stats-page-title">Statistics</h1>
 
-      <div className="stats-top-row">
-        <section className="stats-overview">
-          <StatsSummaryCard
-            seenCards={seenCards}
-            masteredCards={masteredCards}
-            score={score}
-          />
-        </section>
+      <div className="stats-top-row stats-top-row-full">
 
         <section className="stats-distribution">
           <DeckDistributionChart

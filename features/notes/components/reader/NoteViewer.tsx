@@ -13,6 +13,8 @@ import VolumePhotoArchive, {
 import { useAuthSession } from "@/features/auth/hooks/useAuthSession";
 import { SignInForm } from "@/features/auth/components/SignInForm";
 import { SignUpForm } from "@/features/auth/components/SignUpForm";
+const GUEST_NOTE_PAGE_LIMIT = 3;
+const GUEST_NOTE_PAGES_STORAGE_KEY = "visosage_guest_note_pages_v1";
 export default function NoteViewer({
   note,
   chapters,
@@ -31,6 +33,8 @@ export default function NoteViewer({
 
   const [showLogin, setShowLogin] = useState(false);
   const [showSignup, setShowSignup] = useState(false);
+  const [guestPreviewReady, setGuestPreviewReady] = useState(false);
+const [viewedPageKeys, setViewedPageKeys] = useState<string[]>([]);
   const [isChapterOpen, setIsChapterOpen] = useState(true);
   const [isMobileTocOpen, setIsMobileTocOpen] = useState(false);
 
@@ -44,6 +48,7 @@ const goToSection = (slug: string) => {
 
   const section = note.sections[currentSectionIndex];
 
+
 // Collect all images from every chapter in this volume
 const archiveImages: VolumeArchiveItem[] = chapters.flatMap(
   (chapter) =>
@@ -51,11 +56,13 @@ const archiveImages: VolumeArchiveItem[] = chapters.flatMap(
       (item.images ?? []).map((image) => ({
         ...image,
         archiveKey: `${chapter.key}:${item.slug}:${image.id}`,
+        chapterKey: chapter.key,
         chapterTitle: chapter.title,
         sectionTitle: item.title,
       }))
     )
 );
+
 
 // Default image of the currently selected section
 const initialImageKey =
@@ -72,27 +79,150 @@ useEffect(() => {
   setSelectedImageKey(initialImageKey);
 }, [initialImageKey]);
 
-if (!section) {
+// Load previously viewed guest pages from localStorage
+useEffect(() => {
+  let savedPages: string[] = [];
+
+  try {
+    const storedValue = window.localStorage.getItem(
+      GUEST_NOTE_PAGES_STORAGE_KEY
+    );
+
+    if (storedValue) {
+      const parsedValue = JSON.parse(storedValue);
+
+      if (Array.isArray(parsedValue)) {
+        savedPages = parsedValue.filter(
+          (item): item is string => typeof item === "string"
+        );
+      }
+    }
+  } catch (error) {
+    console.error("Could not load guest reading history:", error);
+  }
+
+  setViewedPageKeys(savedPages);
+  setGuestPreviewReady(true);
+}, []);
+
+
+// Record the pages made available to a guest
+useEffect(() => {
+  if (loading || user || !guestPreviewReady || !section) {
+    return;
+  }
+
+  const nextViewedPages = new Set(viewedPageKeys);
+
+  let remainingSlots = Math.max(
+    0,
+    GUEST_NOTE_PAGE_LIMIT - nextViewedPages.size
+  );
+
+  section.pages.forEach((page) => {
+    const pageKey = `${volumeSlug}:${chapterSlug}:${currentSectionSlug}:${page.id}`;
+
+    if (nextViewedPages.has(pageKey)) {
+      return;
+    }
+
+    if (remainingSlots > 0) {
+      nextViewedPages.add(pageKey);
+      remainingSlots--;
+    }
+  });
+
+  const updatedPages = Array.from(nextViewedPages);
+
+  if (updatedPages.length !== viewedPageKeys.length) {
+    setViewedPageKeys(updatedPages);
+
+    try {
+      window.localStorage.setItem(
+        GUEST_NOTE_PAGES_STORAGE_KEY,
+        JSON.stringify(updatedPages)
+      );
+    } catch (error) {
+      console.error("Could not save guest reading history:", error);
+    }
+  }
+}, [
+  loading,
+  user,
+  guestPreviewReady,
+  section,
+  volumeSlug,
+  chapterSlug,
+  currentSectionSlug,
+  viewedPageKeys,
+]);
+
+  if (!section) {
   return null;
 }
 
-  const isFirstSection = currentSectionIndex === 0;
-  const isLastSection = currentSectionIndex === note.sections.length - 1;
+const isFirstSection = currentSectionIndex === 0;
+const isLastSection = currentSectionIndex === note.sections.length - 1;
 
-  // شماره شروع این بخش در کل نوت، با احتساب تمام بخش‌های قبلی
-  const sectionStartIndex = note.sections
-    .slice(0, currentSectionIndex)
-    .reduce((total, item) => total + item.pages.length, 0);
 
-  const visiblePages = section.pages.filter(
-    (_, index) => sectionStartIndex + index + 1 <= 4
+// Create a unique identifier for each content page
+const getPageAccessKey = (pageId: string) =>
+  `${volumeSlug}:${chapterSlug}:${currentSectionSlug}:${pageId}`;
+
+
+// Determine which pages are available to the current user
+const allowedPageKeys = new Set<string>();
+
+if (user) {
+  // Logged-in users can access all pages
+  section.pages.forEach((page) => {
+    allowedPageKeys.add(getPageAccessKey(page.id));
+  });
+} else {
+  // Guests can access previously viewed pages
+  const previouslyViewed = new Set(viewedPageKeys);
+
+  let remainingSlots = Math.max(
+    0,
+    GUEST_NOTE_PAGE_LIMIT - previouslyViewed.size
   );
 
-  const lockedPages = section.pages.filter(
-    (_, index) => sectionStartIndex + index + 1 > 4
-  );
+  section.pages.forEach((page) => {
+    const pageKey = getPageAccessKey(page.id);
 
-  const isLocked = !loading && !user && lockedPages.length > 0;
+    if (previouslyViewed.has(pageKey)) {
+      allowedPageKeys.add(pageKey);
+      return;
+    }
+
+    if (remainingSlots > 0) {
+      allowedPageKeys.add(pageKey);
+      remainingSlots--;
+    }
+  });
+}
+
+
+// Separate accessible and locked pages
+const visiblePages = section.pages.filter((page) =>
+  allowedPageKeys.has(getPageAccessKey(page.id))
+);
+
+const lockedPages = section.pages.filter(
+  (page) => !allowedPageKeys.has(getPageAccessKey(page.id))
+);
+
+
+// Wait until authentication and guest history are checked
+const canRenderNoteContent =
+  !loading && (Boolean(user) || guestPreviewReady);
+
+
+// Show the login gate only when a guest has locked pages
+const isLocked =
+  canRenderNoteContent &&
+  !user &&
+  lockedPages.length > 0;
 
   const goNext = () => {
   if (isLastSection) return;
@@ -297,125 +427,145 @@ if (!section) {
 </aside>
 
 
-  {/* Note Reader */}
-  <div style={styles.readerWrapper}>
+ {/* Note Reader */}
+<div style={styles.readerWrapper}>
 
-        <div style={styles.backPaper1} />
-        <div style={styles.backPaper2} />
+  <div style={styles.backPaper1} />
+  <div style={styles.backPaper2} />
 
-        <div style={styles.paper}>
-          <div style={styles.headerBox}>
-            <NoteHeader title={note.title} subtitle={section.title} />
+  <div style={styles.paper}>
+
+    <div style={styles.headerBox}>
+      <NoteHeader title={note.title} subtitle={section.title} />
+    </div>
+
+    <div style={styles.contentFrame}>
+      <div style={styles.contentScroll}>
+
+        {!canRenderNoteContent ? (
+          <div
+            style={{
+              padding: "40px 0",
+              textAlign: "center",
+              color: "#899393",
+              fontSize: 13,
+            }}
+          >
+            Loading notes...
           </div>
+        ) : (
+          <>
+            {visiblePages.map((page) => (
+              <div key={page.id} style={styles.sectionPage}>
+                <NotePageRenderer
+                  page={page}
+                  images={section.images}
+                />
+              </div>
+            ))}
 
-          <div style={styles.contentFrame}>
-            <div style={styles.contentScroll}>
-              {visiblePages.map((page) => (
-  <div key={page.id} style={styles.sectionPage}>
-    <NotePageRenderer
-      page={page}
-      images={section.images}
-    />
-  </div>
-))}
-
-              {lockedPages.length > 0 && (
-                <div style={styles.lockedContent}>
-                  <div
-                    style={{
-                      ...styles.lockedPages,
-                      filter: isLocked ? "blur(5px)" : "none",
-                      pointerEvents: isLocked ? "none" : "auto",
-                      userSelect: isLocked ? "none" : "auto",
-                    }}
-                    aria-hidden={isLocked}
-                  >
-                    {lockedPages.map((page) => (
-  <div key={page.id} style={styles.sectionPage}>
-    <NotePageRenderer
-      page={page}
-      images={section.images}
-    />
-  </div>
-))}
-                  </div>
-
-                  {isLocked && (
-                    <div style={styles.gateOverlay}>
-                      <div style={styles.gateCard}>
-                        <div style={styles.gateTitle}>
-                          Continue reading
-                        </div>
-
-                        <p style={styles.gateText}>
-                          Sign in or create a free account to access the
-                          remaining pages of these notes.
-                        </p>
-
-                        <button
-                          type="button"
-                          style={styles.gatePrimaryButton}
-                          onClick={openLogin}
-                        >
-                          Sign in
-                        </button>
-
-                        <button
-                          type="button"
-                          style={styles.gateSecondaryButton}
-                          onClick={openSignup}
-                        >
-                          Create an account
-                        </button>
-                      </div>
+            {lockedPages.length > 0 && (
+              <div style={styles.lockedContent}>
+                <div
+                  style={{
+                    ...styles.lockedPages,
+                    filter: isLocked ? "blur(5px)" : "none",
+                    pointerEvents: isLocked ? "none" : "auto",
+                    userSelect: isLocked ? "none" : "auto",
+                  }}
+                  aria-hidden={isLocked}
+                >
+                  {lockedPages.map((page) => (
+                    <div key={page.id} style={styles.sectionPage}>
+                      <NotePageRenderer
+                        page={page}
+                        images={section.images}
+                      />
                     </div>
-                  )}
+                  ))}
                 </div>
-              )}
-            </div>
-          </div>
 
-          <div style={styles.sectionNavigation}>
-            <button
-              type="button"
-              onClick={goPrevious}
-              disabled={isFirstSection}
-              style={{
-                ...styles.sectionButton,
-                opacity: isFirstSection ? 0.25 : 1,
-                cursor: isFirstSection ? "default" : "pointer",
-              }}
-              aria-label="Previous section"
-            >
-              <span style={styles.sectionArrow}>←</span>
-              <span style={styles.sectionButtonText}>
-                {isFirstSection
-                  ? "Previous"
-                  : note.sections[currentSectionIndex - 1].title}
-              </span>
-            </button>
+                {isLocked && (
+                  <div style={styles.gateOverlay}>
+                    <div style={styles.gateCard}>
+                      <div style={styles.gateTitle}>
+                        Continue reading
+                      </div>
 
-            <button
-              type="button"
-              onClick={goNext}
-              disabled={isLastSection}
-              style={{
-                ...styles.sectionButton,
-                opacity: isLastSection ? 0.25 : 1,
-                cursor: isLastSection ? "default" : "pointer",
-              }}
-              aria-label="Next section"
-            >
-              <span style={styles.sectionButtonText}>
-                {isLastSection
-                  ? "Next"
-                  : note.sections[currentSectionIndex + 1].title}
-              </span>
-              <span style={styles.sectionArrow}>→</span>
-            </button>
-          </div>
-        </div>
+                      <p style={styles.gateText}>
+                        You have reached the free reading limit.
+                        Create a free account or sign in to continue
+                        exploring VisoSage notes.
+                      </p>
+
+                      <button
+                        type="button"
+                        style={styles.gatePrimaryButton}
+                        onClick={openLogin}
+                      >
+                        Sign in
+                      </button>
+
+                      <button
+                        type="button"
+                        style={styles.gateSecondaryButton}
+                        onClick={openSignup}
+                      >
+                        Create an account
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </>
+        )}
+
       </div>
+    </div>
+
+    <div style={styles.sectionNavigation}>
+      <button
+        type="button"
+        onClick={goPrevious}
+        disabled={isFirstSection}
+        style={{
+          ...styles.sectionButton,
+          opacity: isFirstSection ? 0.25 : 1,
+          cursor: isFirstSection ? "default" : "pointer",
+        }}
+        aria-label="Previous section"
+      >
+        <span style={styles.sectionArrow}>←</span>
+        <span style={styles.sectionButtonText}>
+          {isFirstSection
+            ? "Previous"
+            : note.sections[currentSectionIndex - 1].title}
+        </span>
+      </button>
+
+      <button
+        type="button"
+        onClick={goNext}
+        disabled={isLastSection}
+        style={{
+          ...styles.sectionButton,
+          opacity: isLastSection ? 0.25 : 1,
+          cursor: isLastSection ? "default" : "pointer",
+        }}
+        aria-label="Next section"
+      >
+        <span style={styles.sectionButtonText}>
+          {isLastSection
+            ? "Next"
+            : note.sections[currentSectionIndex + 1].title}
+        </span>
+        <span style={styles.sectionArrow}>→</span>
+      </button>
+    </div>
+
+  </div>
+</div>
         {/* Volume Photo Archive */}
       <VolumePhotoArchive
         images={archiveImages}

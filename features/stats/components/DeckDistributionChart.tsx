@@ -52,264 +52,215 @@ export default function DeckDistributionChart({
       <div style={styles.title}>Deck Distribution</div>
       <div style={styles.titleDivider} />
 
-      {total === 0 ? (
-        <div style={styles.empty}>No activity yet</div>
-      ) : (
-        <svg
-          width="100%"
-          height={svgSize}
-          viewBox={`0 0 ${svgSize} ${svgSize}`}
-          style={{
-  maxWidth: "100%",
-  height: "auto",
-  overflow: "visible",
-  filter: "drop-shadow(0 5px 8px rgba(0,0,0,0.10))",
-  animation: "statsPieEnter 0.7s ease-out both",
-}}
-        >
-          <defs>
-            <pattern
-              id="p1"
-              width="6"
-              height="6"
-              patternUnits="userSpaceOnUse"
+            <div className="deck-distribution-layout">
+
+        {/* PIE CHART */}
+        <div className="deck-pie">
+          {total === 0 ? (
+            <div style={styles.empty}>No activity yet</div>
+          ) : (
+            <svg
+              width="100%"
+              height={svgSize}
+              viewBox={`0 0 ${svgSize} ${svgSize}`}
+              style={{
+                maxWidth: "100%",
+                height: "auto",
+                overflow: "visible",
+                filter: "drop-shadow(0 5px 8px rgba(0,0,0,0.10))",
+                animation: "statsPieEnter 0.7s ease-out both",
+              }}
             >
-              <path d="M0 6 L6 0" stroke="#171717" strokeWidth="1.5" />
-            </pattern>
+              <defs>
+                <pattern id="p1" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 6 L6 0" stroke="#171717" strokeWidth="1.5" />
+                </pattern>
+                <pattern id="p2" width="8" height="8" patternUnits="userSpaceOnUse">
+                  <circle cx="2" cy="2" r="1.2" fill="#171717" />
+                </pattern>
+                <pattern id="p3" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 0 L6 6 M6 0 L0 6" stroke="#171717" strokeWidth="1.3" />
+                </pattern>
+                <pattern id="p4" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <path d="M0 3 L6 3" stroke="#171717" strokeWidth="1.5" />
+                </pattern>
+              </defs>
 
-            <pattern
-              id="p2"
-              width="8"
-              height="8"
-              patternUnits="userSpaceOnUse"
-            >
-              <circle cx="2" cy="2" r="1.2" fill="#171717" />
-            </pattern>
+              {/* PIE */}
+              {slices.map((s, i) => {
+                const x1 = center + r * Math.cos(s.start);
+                const y1 = center + r * Math.sin(s.start);
+                const angle = s.end - s.start;
+                const large = angle > Math.PI ? 1 : 0;
+                const safeAngle = angle === Math.PI * 2 ? Math.PI * 1.999 : angle;
+                const x2 = center + r * Math.cos(s.start + safeAngle);
+                const y2 = center + r * Math.sin(s.start + safeAngle);
 
-            <pattern
-              id="p3"
-              width="6"
-              height="6"
-              patternUnits="userSpaceOnUse"
-            >
-              <path
-                d="M0 0 L6 6 M6 0 L0 6"
-                stroke="#171717"
-                strokeWidth="1.3"
-              />
-            </pattern>
+                return (
+                  <path
+                    key={i}
+                    d={`M ${center} ${center} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`}
+                    fill={s.pattern}
+                    stroke="#171717"
+                    strokeWidth="2"
+                  />
+                );
+              })}
 
-            <pattern
-              id="p4"
-              width="6"
-              height="6"
-              patternUnits="userSpaceOnUse"
-            >
-              <path d="M0 3 L6 3" stroke="#171717" strokeWidth="1.5" />
-            </pattern>
-          </defs>
+              {/* PERCENTAGES */}
+              {slices.map((s, i) => {
+                const mid = (s.start + s.end) / 2;
+                const px = center + r * 0.45 * Math.cos(mid);
+                const py = center + r * 0.45 * Math.sin(mid);
+                const percent = Math.round((s.value / total) * 100);
 
-          {/* PIE */}
-          {slices.map((s, i) => {
-            const x1 = center + r * Math.cos(s.start);
-            const y1 = center + r * Math.sin(s.start);
+                return (
+                  <g key={`pct-${i}`}>
+                    <rect x={px - 19} y={py - 12} width={38} height={24} rx={6} fill="#12444b" />
+                    <text
+                      x={px}
+                      y={py}
+                      fill="#ffffff"
+                      fontSize="11"
+                      fontWeight="600"
+                      textAnchor="middle"
+                      dominantBaseline="middle"
+                      fontFamily="Inter, system-ui, -apple-system, sans-serif"
+                    >
+                      {percent}%
+                    </text>
+                  </g>
+                );
+              })}
 
-            const angle = s.end - s.start;
-            const large = angle > Math.PI ? 1 : 0;
-            const safeAngle =
-              angle === Math.PI * 2 ? Math.PI * 1.999 : angle;
+              {/* CONNECTORS AND LABELS */}
+              {slices.map((s, i) => {
+                const mid = (s.start + s.end) / 2;
+                const innerR = r * 0.85;
+                const x1 = center + innerR * Math.cos(mid);
+                const y1 = center + innerR * Math.sin(mid);
+                const x2 = center + (labelRadius + 10) * Math.cos(mid);
+                const y2 = center + (labelRadius + 10) * Math.sin(mid);
+                const dx = x2 - x1;
+                const dy = y2 - y1;
+                const cx1 = x1 + dx * 0.3 - dy * 0.2;
+                const cy1 = y1 + dy * 0.3 + dx * 0.2;
+                const cx2 = x1 + dx * 0.7 - dy * 0.2;
+                const cy2 = y1 + dy * 0.7 + dx * 0.2;
+                const isRight = x2 > center;
 
-            const x2 = center + r * Math.cos(s.start + safeAngle);
-            const y2 = center + r * Math.sin(s.start + safeAngle);
-
-            return (
-              <path
-                key={i}
-                d={`
-                  M ${center} ${center}
-                  L ${x1} ${y1}
-                  A ${r} ${r} 0 ${large} 1 ${x2} ${y2}
-                  Z
-                `}
-                fill={s.pattern}
-                stroke="#171717"
-                strokeWidth="2"
-              />
-            );
-          })}
-
-          {/* PERCENTAGES */}
-          {slices.map((s, i) => {
-            const mid = (s.start + s.end) / 2;
-            const px = center + r * 0.45 * Math.cos(mid);
-            const py = center + r * 0.45 * Math.sin(mid);
-            const percent = Math.round((s.value / total) * 100);
-
-            return (
-              <g key={`pct-${i}`}>
-                <rect
-                  x={px - 19}
-                  y={py - 12}
-                  width={38}
-                  height={24}
-                  rx={6}
-                  fill="#12444b"
-                />
-
-                <text
-                  x={px}
-                  y={py}
-                  fill="#ffffff"
-                  fontSize="11"
-                  fontWeight="600"
-                  textAnchor="middle"
-                  dominantBaseline="middle"
-                  fontFamily="Inter, system-ui, -apple-system, sans-serif"
-                >
-                  {percent}%
-                </text>
-              </g>
-            );
-          })}
-
-          {/* CONNECTORS AND LABELS */}
-          {slices.map((s, i) => {
-            const mid = (s.start + s.end) / 2;
-
-            const innerR = r * 0.85;
-            const x1 = center + innerR * Math.cos(mid);
-            const y1 = center + innerR * Math.sin(mid);
-
-            const x2 = center + (labelRadius + 10) * Math.cos(mid);
-            const y2 = center + (labelRadius + 10) * Math.sin(mid);
-
-            const dx = x2 - x1;
-            const dy = y2 - y1;
-
-            const cx1 = x1 + dx * 0.3 - dy * 0.2;
-            const cy1 = y1 + dy * 0.3 + dx * 0.2;
-
-            const cx2 = x1 + dx * 0.7 - dy * 0.2;
-            const cy2 = y1 + dy * 0.7 + dx * 0.2;
-
-            const isRight = x2 > center;
-
-            return (
-              <g key={`conn-${i}`}>
-                <path
-                  d={`
-                    M ${x1} ${y1}
-                    C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}
-                  `}
-                  stroke="#789895"
-                  strokeWidth="1.3"
-                  fill="none"
-                />
-
-                <circle cx={x1} cy={y1} r={3} fill="#12444b" />
-                <circle cx={x2} cy={y2} r={3} fill="#12444b" />
-
-                <text
-                  x={x2 + (isRight ? 10 : -10)}
-                  y={y2}
-                  fontSize="13"
-                  fontFamily="Inter, system-ui, -apple-system, sans-serif"
-                  textAnchor={isRight ? "start" : "end"}
-                  dominantBaseline="middle"
-                  fill="#12444b"
-                >
-                  {s.name.charAt(0).toUpperCase() + s.name.slice(1)}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      )}
-
-      {/* LEGEND */}
-      {total !== 0 && (
-        <div style={styles.legend}>
-          {slices.map((s, i) => {
-            const percent = Math.round((s.value / total) * 100);
-
-            return (
-              <div key={`${s.name}-${i}`} style={styles.legendItem}>
-                <div
-                  style={{
-                    ...styles.legendSwatch,
-                    backgroundImage: `url(#${`p${(i % 4) + 1}`})`,
-                  }}
-                >
-                  <svg width="12" height="32" viewBox="0 0 12 32">
-                    <rect
-                      x="1"
-                      y="1"
-                      width="10"
-                      height="30"
-                      rx="2"
-                      fill={s.pattern}
-                      stroke="#171717"
-                      strokeWidth="1"
+                return (
+                  <g key={`conn-${i}`}>
+                    <path
+                      d={`M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`}
+                      stroke="#789895"
+                      strokeWidth="1.3"
+                      fill="none"
                     />
-                  </svg>
-                </div>
-
-                <div style={styles.legendContent}>
-                  <div style={styles.legendText}>
-                    <div style={styles.legendName}>{s.name}</div>
-                    <div style={styles.legendMeta}>{s.value} cards</div>
-                  </div>
-
-                  <div style={styles.legendPercent}>{percent}%</div>
-                </div>
-              </div>
-            );
-          })}
+                    <circle cx={x1} cy={y1} r={3} fill="#12444b" />
+                    <circle cx={x2} cy={y2} r={3} fill="#12444b" />
+                    <text
+                      x={x2 + (isRight ? 10 : -10)}
+                      y={y2}
+                      fontSize="13"
+                      fontFamily="Inter, system-ui, -apple-system, sans-serif"
+                      textAnchor={isRight ? "start" : "end"}
+                      dominantBaseline="middle"
+                      fill="#12444b"
+                    >
+                      {s.name.charAt(0).toUpperCase() + s.name.slice(1)}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          )}
         </div>
-      )}
 
-      {/* RANGE SELECTOR */}
-      <div style={styles.row}>
-        {(["day", "week", "month", "year"] as const).map((r) => (
-          <button
-            key={r}
-            onClick={() => setRange(r)}
-            style={{
-              ...styles.btn,
-              background: range === r ? "#12444b" : "#ffffff",
-              color: range === r ? "#ffffff" : "#12444b",
-              borderColor: range === r ? "#12444b" : "#dce9e8",
-            }}
-          >
-            {r}
-          </button>
-        ))}
-      </div>
+        <div className="deck-distribution-side">
 
-      <div style={styles.note}>
-        <b>etc</b>: each slice is calculated based on cards number, not reviews
+          {/* LEGEND */}
+          {total > 0 && (
+            <div className="legend" style={styles.legend}>
+              {slices.map((s, i) => {
+                const percent = Math.round((s.value / total) * 100);
+
+                return (
+                  <div key={`${s.name}-${i}`} style={styles.legendItem}>
+                    <div style={styles.legendSwatch}>
+                      <svg width="12" height="32" viewBox="0 0 12 32">
+                        <rect
+                          x="1"
+                          y="1"
+                          width="10"
+                          height="30"
+                          rx="2"
+                          fill={s.pattern}
+                          stroke="#171717"
+                          strokeWidth="1"
+                        />
+                      </svg>
+                    </div>
+
+                    <div style={styles.legendContent}>
+                      <div style={styles.legendText}>
+                        <div style={styles.legendName}>{s.name}</div>
+                        <div style={styles.legendMeta}>{s.value} cards</div>
+                      </div>
+                      <div style={styles.legendPercent}>{percent}%</div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {/* RANGE SELECTOR */}
+          <div className="range-selector" style={styles.row}>
+            {(["day", "week", "month", "year"] as const).map((r) => (
+              <button
+                key={r}
+                onClick={() => setRange(r)}
+                style={{
+                  ...styles.btn,
+                  background: range === r ? "#12444b" : "#ffffff",
+                  color: range === r ? "#ffffff" : "#12444b",
+                  borderColor: range === r ? "#12444b" : "#dce9e8",
+                }}
+              >
+                {r.charAt(0).toUpperCase() + r.slice(1)}
+              </button>
+            ))}
+          </div>
+
+          {total > 0 && (
+            <div style={styles.note}>
+              <b>etc</b>: each slice is calculated based on cards number, not reviews
+            </div>
+          )}
+        </div>
       </div>
-    </div>
+ </div>
   );
 }
 
 const styles: Record<string, React.CSSProperties> = {
   chartContainer: {
-  width: "100%",
-  maxWidth: 520,
-  minWidth: 0,
-  margin: "0 auto",
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  padding: 17,
-  borderRadius: 10,
-  background: "rgba(255,255,255,0.82)",
-  border: "1px solid #e3ecea",
-  boxShadow: "0 4px 18px rgba(18,68,75,0.055)",
-  boxSizing: "border-box",
-  backdropFilter: "blur(8px)",
-},
+    width: "100%",
+    maxWidth: "100%",
+    minWidth: 0,
+    margin: "0 auto",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    padding: 17,
+    borderRadius: 10,
+    background: "rgba(255,255,255,0.82)",
+    border: "1px solid #e3ecea",
+    boxShadow: "0 4px 18px rgba(18,68,75,0.055)",
+    boxSizing: "border-box",
+    backdropFilter: "blur(8px)",
+  },
 
   title: {
     fontWeight: 700,
@@ -338,7 +289,7 @@ const styles: Record<string, React.CSSProperties> = {
     marginTop: 4,
     marginBottom: 18,
     display: "grid",
-    gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))",
+    gridTemplateColumns: "1fr",
     gap: 10,
   },
 

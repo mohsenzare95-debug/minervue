@@ -682,11 +682,19 @@ An important example of signal void is a **microaneurysm**. Slow blood flow with
       ],
     },
 
+    
     // FUNDUS AUTOFLUORESCENCE
     {
       slug: "fundus-autofluorescence",
       title: "Fundus Autofluorescence",
       description: "Retinal fluorophores, lipofuscin bisretinoids and melanin, FAF patterns, and clinical applications in RPE disease and posterior uveitis.",
+      images: [
+        {
+          id: "fundus-autofluorescence",
+          src: "/images/retina/chapter-2/FAF.png",
+          alt: "Fundus autofluorescence",
+        },
+      ],
       pages: [
         {
           id: "retina_2_26",
@@ -713,8 +721,11 @@ These compounds are present in normal RPE cells and therefore produce a normal a
 * Detection of an **RPE tear**
 * Monitoring **geographic atrophy**
 * Monitoring chorioretinal lesions in posterior uveitis. A **hyperautofluorescent lesion border** may indicate active inflammation.
+
+[[image:fundus-autofluorescence]]
 `,
         },
+
         {
           id: "retina_2_27",
           type: "fillBlank",
@@ -918,11 +929,30 @@ The textbook states that adaptive optics cannot be used in patients with media o
       ],
     },
 
+    
     // FLUORESCEIN ANGIOGRAPHY
     {
       slug: "fluorescein-angiography",
       title: "Fluorescein Angiography",
       description: "Fluorescein properties, excitation and emission wavelengths, retinal and choroidal filling phases, and angiographic patterns.",
+      images: [
+  {
+    id: "fluorescein-angiography",
+    src: "/images/retina/chapter-2/FAG.png",
+    alt: "Fluorescein angiography",
+    title: "Fluorescein Angiography",
+    caption:
+      "Fluorescein angiography demonstrates retinal and choroidal vascular filling, allowing assessment of vascular perfusion and abnormalities of the blood-retinal barrier.",
+  },
+  {
+    id: "fluorescein-angiographic-patterns",
+    src: "/images/retina/chapter-2/FAG%20Patterns.png",
+    alt: "Fluorescein angiographic patterns",
+    title: "Fluorescein Angiographic Patterns",
+    caption:
+      "Fluorescein angiographic findings are classified into hypofluorescence and hyperfluorescence, with characteristic patterns including leakage, staining, pooling, and window defects.",
+  },
+],
       pages: [
         {
           id: "retina_2_38",
@@ -988,6 +1018,8 @@ There are **six main phases** in normal fluorescein angiography.
 
 Choroidal filling is not uniform. It follows a **lobular pattern**, and some regions fill later than others. Nevertheless, as a general rule, the choroid should be fully filled by the arteriovenous phase, when laminar flow is visible. Failure to do so indicates **delayed choroidal filling**.
 
+[[image:fluorescein-angiography]]
+
 ---
 
 **Why the fovea is dark on FA**
@@ -1013,6 +1045,8 @@ Angiographic findings are broadly classified as **hypofluorescence** or **hyperf
 | Hyperfluorescence | Pooling | Fluorescein accumulates in a fluid-filled space in the retina or choroid, such as a PED or CSCR. Intensity may increase without enlargement; the shape is usually regular, with a well-defined round or oval border. |
 | Hyperfluorescence | Transmission / window defect | Early hyperfluorescence that reaches its maximum with peak choroidal filling; intensity decreases later without a change in size. |
 
+[[image:fluorescein-angiographic-patterns]]
+
 Multiple angiographic patterns may coexist in the same eye. For example, FA in an eye with **choroidal neovascularization (CNV)** may show:
 
 * Segmental choroidal filling delay
@@ -1023,6 +1057,7 @@ Multiple angiographic patterns may coexist in the same eye. For example, FA in a
         },
       ],
     },
+
 
     // FLUORESCEIN ANGIOGRAPHY COMPLICATIONS
     {

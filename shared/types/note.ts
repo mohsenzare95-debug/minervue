@@ -1,4 +1,4 @@
-// shared/types/note.ts
+
 export type NotePage =
   | {
       id: string;
@@ -34,10 +34,12 @@ export type NotePage =
         }
     );
 
-  export type NoteImage = {
+export type NoteImage = {
   id: string;
   src: string;
   alt?: string;
+  title?: string;
+  caption?: string;
 };
 
 export type NoteSection = {
@@ -50,8 +52,8 @@ export type NoteSection = {
 
 // One chapter
 export type Note = {
-  key: string; // stable chapter id, unique within the volume
-  title: string; // chapter name
+  key: string;
+  title: string;
   chapter?: number;
   sections: NoteSection[];
 };
